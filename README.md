@@ -1,0 +1,90 @@
+# Lean Prompt
+
+Turn rambling speech into short, token-efficient prompts for ChatGPT, Claude, Gemini or any AI model.
+Tap the mic, talk the way you talk, and Lean Prompt removes filler, hedges, politeness and self-corrections, keeps every instruction, and shows exactly what it cut and how many tokens you saved.
+
+**Live site:** https://leanprompt.org/
+
+![Lean Prompt screenshot](img/og.png)
+
+## Features
+
+- **Voice input** through the browser's built-in speech recognition (Chrome, Edge, Safari; desktop, Android and iPhone).
+- **Three levels:** Light (filler only), Balanced (plus politeness, hedges, wordy phrases, number words), Max (plus articles and direct restatements of common tasks).
+- **Self-corrections:** "use pandas, no wait, use csv" keeps only "use csv"; "scratch that" deletes the previous sentence.
+- **Answer-length control** appends "Be brief." and similar, since replies usually cost more than prompts.
+- **Marked-up view** of every cut, and live token estimates.
+- **Private by design:** no server, no AI model, no account. Text is processed in the browser and saved only in the browser's local storage.
+- Installable as an app (Add to Home Screen) on iPhone, Android and desktop.
+
+## Project structure
+
+```
+index.html            the tool plus how-it-works, examples and FAQ
+about.html            about the project
+privacy.html          privacy policy (speech, local storage, AdSense cookies, consent)
+terms.html            terms of use
+contact.html          contact via GitHub issues
+css/styles.css        all styles (light and dark)
+js/engine.js          the compression rules, token estimate and diff (no DOM, testable)
+js/app.js             page wiring and speech recognition
+fonts/                self-hosted Inter and Inter Tight (OFL)
+img/                  icons and social preview image
+manifest.webmanifest  install-as-app settings
+robots.txt, sitemap.xml, ads.txt
+test/engine.test.js   unit tests for the rules
+```
+
+## Run locally
+
+No build step and no dependencies. The page uses ES modules, so serve it rather than opening the file:
+
+```bash
+npm start            # or: python3 -m http.server 8080
+# open http://localhost:8080
+```
+
+The microphone works on `localhost` and on any `https://` site.
+
+Run the tests (Node 18+):
+
+```bash
+npm test
+```
+
+## Deploy (free)
+
+The live site is served by **GitHub Pages** from the `main` branch root, on the custom domain in `CNAME` (`leanprompt.org`).
+
+To run your own copy: fork the repo, go to **Settings → Pages → Build and deployment → Source: Deploy from a branch**, branch `main`, folder `/ (root)`. Delete `CNAME` (or put your own domain in it) and replace `https://leanprompt.org/` in the `.html` files, `robots.txt` and `sitemap.xml`.
+
+Cloudflare Pages or Netlify also work: point them at the repository, no build command, output directory `/`.
+
+## Monetizing with Google AdSense
+
+AdSense is connected: publisher ID `ca-pub-4366898205800899` is in the `<head>` of every page (script and `google-adsense-account` meta tag) and in `ads.txt`.
+
+Remaining steps, all in the AdSense dashboard:
+1. Once `https://leanprompt.org` loads, click **Request review** for the site.
+2. Turn on the consent message for the EEA, UK and Switzerland: **Privacy & messaging → European regulations**. Google's own message is a certified CMP and needs no extra code.
+3. After approval, either turn on **Auto ads**, or create display ad units and paste each unit's `<ins class="adsbygoogle">` code plus its `(adsbygoogle = window.adsbygoogle || []).push({});` script into a slot in `index.html`:
+   - `ad-1`: under the tool (all screens)
+   - `ad-2`: in the content (phones, tablets and small laptops)
+   - `ad-side-1` (300 x 600) and `ad-side-2` (300 x 250): a sticky right sidebar, shown only on screens 1100px or wider. The sidebar layout switches on by itself once a unit is pasted into either side slot, and `ad-2` then hides on wide screens.
+
+   Empty ad slots take no space.
+
+Rules worth knowing: never click your own ads or ask anyone to, and keep ads away from the mic and Copy buttons to avoid accidental clicks.
+The privacy policy already includes the advertising-cookie disclosure that AdSense requires; review it (and have it checked if you need legal certainty) before applying.
+
+## How it works
+
+`js/engine.js` applies an ordered list of regular-expression rules, each tagged with the minimum level it runs at, then tidies punctuation and capitalization. Removed fillers leave a marker so commas around them can be resolved sensibly. `diff()` aligns the original and lean word lists (longest common subsequence) for the marked-up view. Token counts are a heuristic close to GPT and Claude tokenizers for English.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Issues with real examples of bad or missed cuts are the most useful.
+
+## License
+
+[MIT](LICENSE). Fonts: SIL Open Font License 1.1.

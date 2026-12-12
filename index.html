@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lean Prompt: turn speech into short, token-efficient AI prompts</title>
+<meta name="description" content="Speak naturally and get a short, token-efficient prompt for ChatGPT, Claude or any AI. Removes filler words, hedges and self-corrections in your browser. Free, no sign-up.">
+<link rel="canonical" href="https://leanprompt.org/">
+<meta name="theme-color" content="#00463c">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lean Prompt: speech to token-efficient AI prompts">
+<meta property="og:description" content="Talk the way you talk. Send the AI only the words that carry meaning.">
+<meta property="og:url" content="https://leanprompt.org/">
+<meta property="og:image" content="https://leanprompt.org/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Lean Prompt","url":"https://leanprompt.org/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Turns spoken or typed requests into short, token-efficient prompts for AI models."}
+</script>
+<meta name="google-adsense-account" content="ca-pub-4366898205800899">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4366898205800899" crossorigin="anonymous"></script>
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#tool">Skip to the tool</a>
+
+<header class="hero band">
+  <div class="wrap">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#e6f5c8"/><rect x="12" y="6" width="8" height="13" rx="4" fill="#00463c"/><path d="M8.5 15a7.5 7.5 0 0 0 15 0M16 22.5V26" stroke="#00463c" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>Lean Prompt</a>
+      <ul>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+    <div class="top">
+      <div>
+        <h1>Speech to lean prompts</h1>
+        <p class="sub">Talk the way you talk. Send the AI only the words that carry meaning.</p>
+      </div>
+      <div class="ctrls">
+        <div class="seg" role="radiogroup" aria-label="Compression level" id="seg">
+          <button type="button" role="radio" data-l="1" aria-checked="false">Light</button>
+          <button type="button" role="radio" data-l="2" aria-checked="true">Balanced</button>
+          <button type="button" role="radio" data-l="3" aria-checked="false">Max</button>
+        </div>
+        <button type="button" class="mic" id="mic" aria-pressed="false"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="8.5" y="2.5" width="7" height="12" rx="3.5"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/></svg></i><span id="micLabel">Tap to speak</span></button>
+      </div>
+    </div>
+    <div class="meter" aria-live="polite">
+      <div class="figs">
+        <div><b id="tRaw">0</b><span>tokens spoken</span></div>
+        <div><b id="tLean">0</b><span>tokens sent</span></div>
+        <div class="save"><b id="tSave">0%</b><span>saved</span></div>
+      </div>
+      <div class="bar" role="img" id="bar" aria-label="Token savings"><i id="barLean"></i><i id="barCut"></i></div>
+    </div>
+    <div class="diff" id="diff" aria-label="Your words with cuts marked"></div>
+    <div class="legend"><span>Kept</span><s>Cut</s><mark>Rewritten</mark></div>
+  </div>
+</header>
+
+<main id="tool">
+<div class="lay">
+<div class="col">
+  <div class="band">
+    <div class="wrap cols">
+      <section class="pane" aria-labelledby="h-said">
+        <div class="ph"><h2 id="h-said">What you said</h2><button type="button" class="btn" id="clear">Clear</button></div>
+        <textarea id="raw" spellcheck="true" aria-labelledby="h-said" placeholder="Tap the mic, or type or paste here. On iPhone you can also use the keyboard's mic key."></textarea>
+        <p class="note" id="micNote" role="status"></p>
+      </section>
+      <section class="pane" aria-labelledby="h-lean">
+        <div class="ph"><h2 id="h-lean">Lean prompt</h2><span class="src" id="src">Rules · Balanced</span></div>
+        <textarea id="lean" spellcheck="false" aria-labelledby="h-lean"></textarea>
+        <div class="actions">
+          <button type="button" class="btn primary" id="copy">Copy prompt</button>
+          <label class="len">Answer<select id="len"><option value="">Any length</option><option value=" Be brief.">Brief</option><option value=" Answer in 1 sentence.">1 sentence</option><option value=" Answer only, no explanation.">No explanation</option></select></label>
+        </div>
+      </section>
+    </div>
+    <p class="small wrap">Everything runs in your browser. Token counts are estimates for English. The text above is an example; tap Clear to start your own.</p>
+    <!-- Ad slot 1: paste an AdSense display ad unit inside this div. -->
+    <div class="ad" id="ad-1"></div>
+  </div>
+
+  <section class="band content" id="how" aria-labelledby="h-how">
+    <div class="wrap">
+      <h2 id="h-how">How it works</h2>
+      <div class="steps">
+        <div><b>1</b><h3>Speak or paste</h3><p>Tap the mic and describe what you want from the AI the way you'd say it to a person. Typing or pasting works too.</p></div>
+        <div><b>2</b><h3>Filler gets cut</h3><p>Lean Prompt removes words that cost tokens but carry no meaning, and marks every cut so you can check nothing important went.</p></div>
+        <div><b>3</b><h3>Copy and send</h3><p>Copy the lean prompt into ChatGPT, Claude, Gemini or any other AI. Optionally ask for a short answer to save on the reply too.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band content" aria-labelledby="h-cut">
+    <div class="wrap twocol">
+      <div>
+        <h2 id="h-cut">What gets cut</h2>
+        <p>Spoken requests are full of words a model doesn't need. Each one is a token you pay for, in money or in context window.</p>
+        <div class="scroll">
+          <table>
+            <thead><tr><th>Kind</th><th>You say</th><th>Sent</th></tr></thead>
+            <tbody>
+              <tr><td>Filler</td><td><s>um, like, you know, basically</s></td><td>nothing</td></tr>
+              <tr><td>Politeness</td><td><s>Hey, could you please</s> summarize this?</td><td>Summarize this.</td></tr>
+              <tr><td>Self-corrections</td><td>Use <s>pandas, no wait, use</s> the csv module</td><td>Use the csv module</td></tr>
+              <tr><td>Wordy phrases</td><td>in order to, due to the fact that</td><td>to, because</td></tr>
+              <tr><td>Number words</td><td>five hundred megabytes</td><td>500 megabytes</td></tr>
+              <tr><td>Hedges</td><td><s>I think maybe</s> add tests</td><td>Add tests</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div>
+        <h2>Three levels</h2>
+        <h3>Light</h3>
+        <p>Removes filler, stutters and self-corrections only. Your wording stays almost exactly as spoken.</p>
+        <h3>Balanced</h3>
+        <p>Also drops greetings, thanks, hedges and request openers like "can you", and shortens wordy phrases. Best for everyday use.</p>
+        <h3>Max</h3>
+        <p>Also drops articles and restates common tasks directly: "analyze this post and determine whether it contains misinformation" becomes "Analyze this post: contains misinformation?"</p>
+      </div>
+    </div>
+    <!-- Ad slot 2: paste an AdSense in-article or display ad unit inside this div. -->
+    <div class="ad" id="ad-2"></div>
+  </section>
+
+  <section class="band content" aria-labelledby="h-tips">
+    <div class="wrap twocol">
+      <div>
+        <h2 id="h-tips">Tips for token-lean prompts</h2>
+        <ul>
+          <li><b>Lead with the task.</b> "Summarize this" beats a paragraph of context before the ask.</li>
+          <li><b>Keep every constraint.</b> Names, numbers, formats and limits are the words that matter most.</li>
+          <li><b>Ask for a short answer.</b> Replies usually cost more per token than prompts, so "Be brief" often saves the most.</li>
+          <li><b>Paste only what's needed.</b> The material you attach is usually far bigger than your instruction. Trim it first.</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Why tokens matter</h2>
+        <p>AI models read and write in tokens, pieces of words about four characters long in English. Paid APIs charge per token, chat apps limit how much fits in a conversation, and longer prompts take longer to answer. Shorter prompts with the same meaning help on all three.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band content" id="faq" aria-labelledby="h-faq">
+    <div class="wrap">
+      <h2 id="h-faq">Frequently asked questions</h2>
+      <details><summary>Is Lean Prompt free?</summary><p>Yes. There's no account, no subscription and no limit. The site is supported by ads.</p></details>
+      <details><summary>Does it use AI to shorten my text?</summary><p>No. It uses a set of rules that run in your browser, so it works instantly and your text never goes to a server of ours. Rules are literal: they remove known filler and patterns but don't rewrite your meaning.</p></details>
+      <details><summary>Is my voice recorded or stored?</summary><p>No. Speech is turned into text by your browser's built-in speech recognition. Depending on your browser, that may be done on your device or by the browser maker's speech service (Google for Chrome, Apple for Safari). Lean Prompt only ever receives the text. See the <a href="privacy.html">privacy policy</a>.</p></details>
+      <details><summary>Which browsers and devices work?</summary><p>Voice input works in Chrome, Edge and Safari on laptops, Android and iPhone. Firefox has no built-in speech recognition, so type or use your keyboard's dictation there. Everything else works in every modern browser.</p></details>
+      <details><summary>How are tokens counted?</summary><p>The counts are estimates based on how GPT and Claude tokenizers typically split English text. Exact counts vary slightly by model.</p></details>
+      <details><summary>Could it remove something important?</summary><p>It's designed to keep every instruction, name and number, and it shows every cut so you can check. If a cut matters, edit the lean prompt before copying, or switch to a lighter level.</p></details>
+      <details><summary>Can I install it like an app?</summary><p>Yes. On iPhone, tap Share then "Add to Home Screen". On Android or desktop Chrome, use "Install app" or "Add to Home screen" from the browser menu.</p></details>
+      <details><summary>Is the code open source?</summary><p>Yes, it's open source under the MIT license. Ideas for new rules are welcome through the <a href="contact.html">contact page</a>.</p></details>
+    </div>
+  </section>
+</div>
+  <aside class="rail" aria-label="Advertisements">
+    <div class="stick">
+      <!-- Side ad 1 (wide screens only): paste a 300 x 600 AdSense display ad unit inside this div. -->
+      <div class="ad" id="ad-side-1"></div>
+      <!-- Side ad 2 (wide screens only): paste a 300 x 250 AdSense display ad unit inside this div. -->
+      <div class="ad" id="ad-side-2"></div>
+    </div>
+  </aside>
+</div>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <p>Lean Prompt · Open source under the MIT license</p>
+    <ul>
+      <li><a href="about.html">About</a></li>
+      <li><a href="privacy.html">Privacy</a></li>
+      <li><a href="terms.html">Terms</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="https://github.com/Harshamendu/lean-prompt">GitHub</a></li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>
