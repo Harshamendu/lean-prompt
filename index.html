@@ -45,24 +45,31 @@
         <p class="sub">Talk the way you talk. Send the AI only the words that carry meaning.</p>
       </div>
       <div class="ctrls">
-        <div class="seg" role="radiogroup" aria-label="Compression level" id="seg">
-          <button type="button" role="radio" data-l="1" aria-checked="false">Light</button>
-          <button type="button" role="radio" data-l="2" aria-checked="true">Balanced</button>
-          <button type="button" role="radio" data-l="3" aria-checked="false">Max</button>
+        <div class="seg" role="radiogroup" aria-label="Cleanup level" id="seg">
+          <button type="button" role="radio" data-l="1" aria-checked="false" tabindex="-1">Light</button>
+          <button type="button" role="radio" data-l="2" aria-checked="true" tabindex="0">Balanced</button>
+          <button type="button" role="radio" data-l="3" aria-checked="false" tabindex="-1">Max</button>
         </div>
-        <button type="button" class="mic" id="mic" aria-pressed="false"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="8.5" y="2.5" width="7" height="12" rx="3.5"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/></svg></i><span id="micLabel">Tap to speak</span></button>
+        <div class="speak">
+          <button type="button" class="mic" id="mic" aria-pressed="false" aria-describedby="alt"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="8.5" y="2.5" width="7" height="12" rx="3.5"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/></svg></i><span id="micLabel">Tap to speak</span></button>
+          <a class="alt" id="alt" href="#raw">Voice is optional: or type / paste below</a>
+        </div>
       </div>
     </div>
-    <div class="meter" aria-live="polite">
+    <div class="meter" id="meter">
       <div class="figs">
         <div><b id="tRaw">0</b><span>tokens spoken</span></div>
         <div><b id="tLean">0</b><span>tokens sent</span></div>
         <div class="save"><b id="tSave">0%</b><span>saved</span></div>
       </div>
-      <div class="bar" role="img" id="bar" aria-label="Token savings"><i id="barLean"></i><i id="barCut"></i></div>
+      <div class="bar" id="bar" aria-hidden="true"><i id="barLean"></i><i id="barCut"></i></div>
     </div>
-    <div class="diff" id="diff" aria-label="Your words with cuts marked"></div>
-    <div class="legend"><span>Kept</span><s>Cut</s><mark>Rewritten</mark></div>
+    <p class="sr" id="stats" role="status" aria-live="polite"></p>
+    <div class="dhead">
+      <h2 class="dh" id="h-diff">What changed</h2>
+      <div class="legend" aria-hidden="true"><span>Kept</span><s>Cut</s><mark>Rewritten</mark></div>
+    </div>
+    <div class="diff" id="diff" tabindex="-1" aria-labelledby="h-diff"></div>
   </div>
 </header>
 
@@ -72,20 +79,36 @@
   <div class="band">
     <div class="wrap cols">
       <section class="pane" aria-labelledby="h-said">
-        <div class="ph"><h2 id="h-said">What you said</h2><button type="button" class="btn" id="clear">Clear</button></div>
-        <textarea id="raw" spellcheck="true" aria-labelledby="h-said" placeholder="Tap the mic, or type or paste here. On iPhone you can also use the keyboard's mic key."></textarea>
+        <div class="ph"><h2 id="h-said"><label for="raw">What you said</label></h2></div>
+        <textarea id="raw" spellcheck="true" rows="6" placeholder="Tap the mic, or type or paste here. On iPhone you can also use the keyboard's mic key."></textarea>
         <p class="note" id="micNote" role="status"></p>
       </section>
       <section class="pane" aria-labelledby="h-lean">
-        <div class="ph"><h2 id="h-lean">Lean prompt</h2><span class="src" id="src">Rules · Balanced</span></div>
-        <textarea id="lean" spellcheck="false" aria-labelledby="h-lean"></textarea>
+        <div class="ph"><h2 id="h-lean"><label for="lean">Lean prompt <span class="tag">editable</span></label></h2><span class="src" id="src">Balanced cleanup</span></div>
+        <textarea id="lean" spellcheck="false" rows="6" aria-describedby="editNote"></textarea>
+        <div class="edited" id="edited" hidden>
+          <p id="editNote">You edited the lean prompt, so changes to the input or settings won't overwrite it.</p>
+          <button type="button" class="btn" id="regen">Regenerate</button>
+        </div>
         <div class="actions">
           <button type="button" class="btn primary" id="copy">Copy prompt</button>
-          <label class="len">Answer<select id="len"><option value="">Any length</option><option value=" Be brief.">Brief</option><option value=" Answer in 1 sentence.">1 sentence</option><option value=" Answer only, no explanation.">No explanation</option></select></label>
+          <div class="len">
+            <label for="len">Reply length</label>
+            <select id="len" aria-describedby="lenHelp"><option value="">Any length</option><option value=" Be brief.">Brief</option><option value=" Answer in 1 sentence.">1 sentence</option><option value=" Answer only, no explanation.">No explanation</option></select>
+            <span class="help" id="lenHelp">Adds a brevity instruction, e.g. "Be brief."</span>
+          </div>
+          <button type="button" class="btn" id="clear">Clear</button>
+        </div>
+        <div class="next" id="next" hidden>
+          <p role="status" id="copied">Copied. Paste it into your AI:</p>
+          <a class="btn" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">Open ChatGPT</a>
+          <a class="btn" href="https://claude.ai/new" target="_blank" rel="noopener noreferrer">Open Claude</a>
+          <button type="button" class="btn ghost" id="install" hidden>Install Lean Prompt</button>
+          <p class="hint" id="iosHint" hidden>Tip: tap Share, then "Add to Home Screen", to open Lean Prompt like an app.</p>
         </div>
       </section>
     </div>
-    <p class="small wrap">Everything runs in your browser. Token counts are estimates for English. The text above is an example; tap Clear to start your own.</p>
+    <p class="small wrap" id="exampleNote">Everything runs in your browser. Token counts are estimates for English. The text above is an example; tap Clear to start your own.</p>
     <!-- Ad slot 1: paste an AdSense display ad unit inside this div. -->
     <div class="ad" id="ad-1"></div>
   </div>
@@ -163,7 +186,7 @@
       <details><summary>Is my voice recorded or stored?</summary><p>No. Speech is turned into text by your browser's built-in speech recognition. Depending on your browser, that may be done on your device or by the browser maker's speech service (Google for Chrome, Apple for Safari). Lean Prompt only ever receives the text. See the <a href="privacy.html">privacy policy</a>.</p></details>
       <details><summary>Which browsers and devices work?</summary><p>Voice input works in Chrome, Edge and Safari on laptops, Android and iPhone. Firefox has no built-in speech recognition, so type or use your keyboard's dictation there. Everything else works in every modern browser.</p></details>
       <details><summary>How are tokens counted?</summary><p>The counts are estimates based on how GPT and Claude tokenizers typically split English text. Exact counts vary slightly by model.</p></details>
-      <details><summary>Could it remove something important?</summary><p>It's designed to keep every instruction, name and number, and it shows every cut so you can check. If a cut matters, edit the lean prompt before copying, or switch to a lighter level.</p></details>
+      <details><summary>Could it remove something important?</summary><p>It is built to keep meaning first. Numbers and units, negations like "not" and "don't", limits like "only", "at least" and "or less", names, dates, quoted text, code, links, emails and file paths are never cut, and hundreds of automated test cases check this. Every cut is marked so you can check it. If something matters, edit the lean prompt (your edits are kept) or switch to a lighter level.</p></details>
       <details><summary>Can I install it like an app?</summary><p>Yes. On iPhone, tap Share then "Add to Home Screen". On Android or desktop Chrome, use "Install app" or "Add to Home screen" from the browser menu.</p></details>
       <details><summary>Is the code open source?</summary><p>Yes, it's open source under the MIT license. Ideas for new rules are welcome through the <a href="contact.html">contact page</a>.</p></details>
     </div>
