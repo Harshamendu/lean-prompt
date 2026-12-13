@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Summarization and research prompts that stay focused · Lean Prompt</title>
+<meta name="description" content="How to ask an AI for summaries and research by voice: audience, length limit, format and what to keep. Real before-and-after examples.">
+<link rel="canonical" href="https://leanprompt.org/guides/summarize-research-prompts.html">
+<meta name="theme-color" content="#00463c">
+<link rel="icon" href="../img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../img/icon-180.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Summarization and research prompts that stay focused">
+<meta property="og:description" content="How to ask an AI for summaries and research by voice: audience, length limit, format and what to keep. Real before-and-after examples.">
+<meta property="og:url" content="https://leanprompt.org/guides/summarize-research-prompts.html">
+<meta property="og:image" content="https://leanprompt.org/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/styles.css">
+<meta name="google-adsense-account" content="ca-pub-4366898205800899">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4366898205800899" crossorigin="anonymous"></script>
+<script type="module" src="../js/analytics.js"></script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "Summaries and research prompts", "description": "How to ask an AI for summaries and research by voice: audience, length limit, format and what to keep. Real before-and-after examples.", "url": "https://leanprompt.org/guides/summarize-research-prompts.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Lean Prompt", "url": "https://leanprompt.org/"}}
+</script>
+</head>
+<body>
+<header class="hero band">
+  <div class="wrap">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#e6f5c8"/><rect x="12" y="6" width="8" height="13" rx="4" fill="#00463c"/><path d="M8.5 15a7.5 7.5 0 0 0 15 0M16 22.5V26" stroke="#00463c" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>Lean Prompt</a>
+      <ul>
+        <li><a href="../">Tool</a></li>
+        <li><a href="../#guides">Guides</a></li>
+        <li><a href="../about.html">About</a></li>
+      </ul>
+    </nav>
+    <div class="doc">
+      <p class="crumb"><a href="../#guides">Guides</a></p>
+      <h1>Summaries and research prompts</h1>
+      <p class="updated">Summaries go wrong in two ways: too long, or missing the point you cared about. A good prompt sets the audience, a length limit and the format. Lean Prompt keeps limits like &quot;300 words or less&quot; exact and turns &quot;make sure nothing important is left out&quot; into a short instruction.</p>
+      <p><a class="cta" href="../#try=research">Try this in Lean Prompt</a></p>
+    </div>
+  </div>
+</header>
+<main class="band">
+  <div class="wrap doc">
+    <h2>Before and after</h2>
+    <p>Real output from Lean Prompt's rules. Every example on this page is checked by the project's automated tests.</p>
+      <figure class="ex" data-level="2" data-in="Okay so basically I need you to read the following article and summarize the main ideas, um, in like three hundred words or less. Make sure nothing important is left out, and I think maybe add a short list of open questions at the end." data-out="Summarize this article in 300 words or less. Keep all key points and add a short list of open questions at the end.">
+        <div><p class="lab">You say <span>55 tokens</span></p><p>Okay so basically I need you to read the following article and summarize the main ideas, um, in like three hundred words or less. Make sure nothing important is left out, and I think maybe add a short list of open questions at the end.</p></div>
+        <div><p class="lab">Lean Prompt sends at Balanced <span>27 tokens, 51% fewer</span></p><p class="out">Summarize this article in 300 words or less. Keep all key points and add a short list of open questions at the end.</p></div>
+      </figure>
+      <figure class="ex" data-level="2" data-in="Can you compare, like, the pros and cons of solar versus heat pumps for a house in Ohio? Keep it to, um, five bullet points each." data-out="Compare the pros and cons of solar versus heat pumps for a house in Ohio. Keep it to 5 bullet points each.">
+        <div><p class="lab">You say <span>32 tokens</span></p><p>Can you compare, like, the pros and cons of solar versus heat pumps for a house in Ohio? Keep it to, um, five bullet points each.</p></div>
+        <div><p class="lab">Lean Prompt sends at Balanced <span>24 tokens, 25% fewer</span></p><p class="out">Compare the pros and cons of solar versus heat pumps for a house in Ohio. Keep it to 5 bullet points each.</p></div>
+      </figure>
+      <figure class="ex" data-level="3" data-in="Please give me a summary of the following paper for a non-expert. I think it&#x27;s about, you know, protein folding." data-out="Summarize paper for non-expert. It&#x27;s about protein folding.">
+        <div><p class="lab">You say <span>29 tokens</span></p><p>Please give me a summary of the following paper for a non-expert. I think it&#x27;s about, you know, protein folding.</p></div>
+        <div><p class="lab">Lean Prompt sends at Max <span>15 tokens, 48% fewer</span></p><p class="out">Summarize paper for non-expert. It&#x27;s about protein folding.</p></div>
+      </figure>
+    <h2>Tips</h2>
+    <ul class="tips"><li><b>Name the audience.</b> "For a non-expert" or "for my manager" changes the vocabulary more than any other instruction.</li><li><b>Bound the length.</b> "300 words or less", "five bullets each". Limits are protected, and a short reply is the biggest saving.</li><li><b>Ask for what's uncertain.</b> "List open questions" or "say what the article doesn't prove" makes summaries more honest.</li><li><b>Paste only what's needed.</b> The text you attach is usually far longer than your instruction. Trim it before you paste.</li><li><b>Check the source.</b> For research, ask the AI to quote or link the passage behind each claim, then verify it yourself.</li></ul>
+    <p><a class="btn primary" href="../#try=research">Open the tool with this example</a></p>
+    <h2>More guides</h2>
+    <ul><li><a href="coding-prompts.html">Coding prompts</a></li><li><a href="email-prompts.html">Email prompts</a></li><li><a href="voice-dictation-cleanup.html">Dictation cleanup</a></li><li><a href="prompt-token-counter.html">Token counter</a></li></ul>
+  </div>
+</main>
+<footer class="band">
+  <div class="wrap">
+    <p>Lean Prompt · Open source under the MIT license</p>
+    <ul>
+      <li><a href="../about.html">About</a></li>
+      <li><a href="../privacy.html">Privacy</a></li>
+      <li><a href="../terms.html">Terms</a></li>
+      <li><a href="../contact.html">Contact</a></li>
+      <li><a href="https://github.com/Harshamendu/lean-prompt">GitHub</a></li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>

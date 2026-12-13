@@ -1,8 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://leanprompt.org/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://leanprompt.org/about.html</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://leanprompt.org/privacy.html</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://leanprompt.org/terms.html</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://leanprompt.org/contact.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://leanprompt.org/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://leanprompt.org/about.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://leanprompt.org/privacy.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://leanprompt.org/terms.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://leanprompt.org/contact.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://leanprompt.org/guides/coding-prompts.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://leanprompt.org/guides/email-prompts.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://leanprompt.org/guides/summarize-research-prompts.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://leanprompt.org/guides/voice-dictation-cleanup.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://leanprompt.org/guides/prompt-token-counter.html</loc><lastmod>2026-12-13</lastmod></url>
 </urlset>

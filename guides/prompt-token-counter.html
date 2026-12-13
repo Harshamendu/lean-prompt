@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Prompt token counter: how tokens are counted · Lean Prompt</title>
+<meta name="description" content="What AI tokens are, how Lean Prompt estimates prompt tokens, why replies usually cost more than prompts, and practical ways to use fewer tokens.">
+<link rel="canonical" href="https://leanprompt.org/guides/prompt-token-counter.html">
+<meta name="theme-color" content="#00463c">
+<link rel="icon" href="../img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../img/icon-180.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Prompt token counter: how tokens are counted">
+<meta property="og:description" content="What AI tokens are, how Lean Prompt estimates prompt tokens, why replies usually cost more than prompts, and practical ways to use fewer tokens.">
+<meta property="og:url" content="https://leanprompt.org/guides/prompt-token-counter.html">
+<meta property="og:image" content="https://leanprompt.org/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/styles.css">
+<meta name="google-adsense-account" content="ca-pub-4366898205800899">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4366898205800899" crossorigin="anonymous"></script>
+<script type="module" src="../js/analytics.js"></script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "How prompt tokens are counted", "description": "What AI tokens are, how Lean Prompt estimates prompt tokens, why replies usually cost more than prompts, and practical ways to use fewer tokens.", "url": "https://leanprompt.org/guides/prompt-token-counter.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Lean Prompt", "url": "https://leanprompt.org/"}}
+</script>
+</head>
+<body>
+<header class="hero band">
+  <div class="wrap">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#e6f5c8"/><rect x="12" y="6" width="8" height="13" rx="4" fill="#00463c"/><path d="M8.5 15a7.5 7.5 0 0 0 15 0M16 22.5V26" stroke="#00463c" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>Lean Prompt</a>
+      <ul>
+        <li><a href="../">Tool</a></li>
+        <li><a href="../#guides">Guides</a></li>
+        <li><a href="../about.html">About</a></li>
+      </ul>
+    </nav>
+    <div class="doc">
+      <p class="crumb"><a href="../#guides">Guides</a></p>
+      <h1>How prompt tokens are counted</h1>
+      <p class="updated">AI models read and write text as tokens: whole words, pieces of words and punctuation. In English a token is about four characters, or roughly three quarters of a word. Paid APIs charge per token, chat apps limit how many fit in a conversation, and more tokens take longer to process.</p>
+      <p><a class="cta" href="../#try=tokens">Try this in Lean Prompt</a></p>
+    </div>
+  </div>
+</header>
+<main class="band">
+  <div class="wrap doc">
+    <h2>Before and after</h2>
+    <p>Real output from Lean Prompt's rules. Every example on this page is checked by the project's automated tests.</p>
+      <figure class="ex" data-level="2" data-in="I was wondering if you could explain, in a really simple way, what tokens are in AI models and, um, why longer prompts basically cost more?" data-out="Explain, in a simple way, what tokens are in AI models and why longer prompts cost more.">
+        <div><p class="lab">You say <span>33 tokens</span></p><p>I was wondering if you could explain, in a really simple way, what tokens are in AI models and, um, why longer prompts basically cost more?</p></div>
+        <div><p class="lab">Lean Prompt sends at Balanced <span>20 tokens, 39% fewer</span></p><p class="out">Explain, in a simple way, what tokens are in AI models and why longer prompts cost more.</p></div>
+      </figure>
+      <figure class="ex" data-level="2" data-in="Hey ChatGPT, could you please, like, give me a list of ten blog post ideas about remote work? Thanks!" data-out="List 10 blog post ideas about remote work.">
+        <div><p class="lab">You say <span>24 tokens</span></p><p>Hey ChatGPT, could you please, like, give me a list of ten blog post ideas about remote work? Thanks!</p></div>
+        <div><p class="lab">Lean Prompt sends at Balanced <span>9 tokens, 62% fewer</span></p><p class="out">List 10 blog post ideas about remote work.</p></div>
+      </figure>
+    <h2>Tips</h2>
+    <ul class="tips"><li><b>How Lean Prompt counts.</b> It estimates tokens in your browser with a rule of thumb close to the GPT and Claude tokenizers for English: short words count as one token, long words as several, numbers and punctuation separately. Exact counts vary by model, so treat the numbers as estimates.</li><li><b>Replies usually cost more.</b> On most paid APIs an output token costs several times an input token, so asking for a short answer ("Be brief") often saves more than trimming the prompt. Use the Reply length menu for that.</li><li><b>Attachments dominate.</b> A pasted document is usually much bigger than your instruction. Send only the part the AI needs.</li><li><b>Cut filler, keep facts.</b> Filler words cost tokens and add nothing. Names, numbers and constraints are worth every token, which is why Lean Prompt never cuts them.</li><li><b>Context adds up.</b> In a chat, earlier messages are often sent again with each new one. Starting a fresh chat for a new topic keeps every turn cheaper.</li></ul>
+    <p><a class="btn primary" href="../#try=tokens">Open the tool with this example</a></p>
+    <h2>More guides</h2>
+    <ul><li><a href="coding-prompts.html">Coding prompts</a></li><li><a href="email-prompts.html">Email prompts</a></li><li><a href="summarize-research-prompts.html">Summaries and research</a></li><li><a href="voice-dictation-cleanup.html">Dictation cleanup</a></li></ul>
+  </div>
+</main>
+<footer class="band">
+  <div class="wrap">
+    <p>Lean Prompt · Open source under the MIT license</p>
+    <ul>
+      <li><a href="../about.html">About</a></li>
+      <li><a href="../privacy.html">Privacy</a></li>
+      <li><a href="../terms.html">Terms</a></li>
+      <li><a href="../contact.html">Contact</a></li>
+      <li><a href="https://github.com/Harshamendu/lean-prompt">GitHub</a></li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>

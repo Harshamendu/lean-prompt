@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Voice dictation cleanup: filler and corrections removed · Lean Prompt</title>
+<meta name="description" content="How Lean Prompt cleans up voice dictation in your browser: filler words, filler &quot;like&quot;, stutters and corrections like &quot;no wait&quot; and &quot;scratch that&quot;.">
+<link rel="canonical" href="https://leanprompt.org/guides/voice-dictation-cleanup.html">
+<meta name="theme-color" content="#00463c">
+<link rel="icon" href="../img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../img/icon-180.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Voice dictation cleanup: filler and corrections removed">
+<meta property="og:description" content="How Lean Prompt cleans up voice dictation in your browser: filler words, filler &quot;like&quot;, stutters and corrections like &quot;no wait&quot; and &quot;scratch that&quot;.">
+<meta property="og:url" content="https://leanprompt.org/guides/voice-dictation-cleanup.html">
+<meta property="og:image" content="https://leanprompt.org/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/styles.css">
+<meta name="google-adsense-account" content="ca-pub-4366898205800899">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4366898205800899" crossorigin="anonymous"></script>
+<script type="module" src="../js/analytics.js"></script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "Cleaning up voice dictation", "description": "How Lean Prompt cleans up voice dictation: filler words, filler \"like\", stutters and self-corrections like \"no wait\" and \"scratch that\", in your browser.", "url": "https://leanprompt.org/guides/voice-dictation-cleanup.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Lean Prompt", "url": "https://leanprompt.org/"}}
+</script>
+</head>
+<body>
+<header class="hero band">
+  <div class="wrap">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#e6f5c8"/><rect x="12" y="6" width="8" height="13" rx="4" fill="#00463c"/><path d="M8.5 15a7.5 7.5 0 0 0 15 0M16 22.5V26" stroke="#00463c" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>Lean Prompt</a>
+      <ul>
+        <li><a href="../">Tool</a></li>
+        <li><a href="../#guides">Guides</a></li>
+        <li><a href="../about.html">About</a></li>
+      </ul>
+    </nav>
+    <div class="doc">
+      <p class="crumb"><a href="../#guides">Guides</a></p>
+      <h1>Cleaning up voice dictation</h1>
+      <p class="updated">Dictation is faster than typing, but transcripts keep every &quot;um&quot;, every filler &quot;like&quot; and every time you changed your mind. Lean Prompt cleans that up in your browser before you send it to an AI, and it shows every cut so you can check it.</p>
+      <p><a class="cta" href="../#try=dictation">Try this in Lean Prompt</a></p>
+    </div>
+  </div>
+</header>
+<main class="band">
+  <div class="wrap doc">
+    <h2>Before and after</h2>
+    <p>Real output from Lean Prompt's rules. Every example on this page is checked by the project's automated tests.</p>
+      <figure class="ex" data-level="2" data-in="So, um, the meeting is moved to Tuesday, no wait, Wednesday at 3:30 pm. Uh, can you write a short reminder for the team? Mention that they should, you know, bring the Q3 numbers. Scratch that. Mention that they should bring the Q4 numbers." data-out="The meeting is moved to Wednesday at 3:30 pm. Write a short reminder for the team. Mention that they should bring the Q4 numbers.">
+        <div><p class="lab">You say <span>62 tokens</span></p><p>So, um, the meeting is moved to Tuesday, no wait, Wednesday at 3:30 pm. Uh, can you write a short reminder for the team? Mention that they should, you know, bring the Q3 numbers. Scratch that. Mention that they should bring the Q4 numbers.</p></div>
+        <div><p class="lab">Lean Prompt sends at Balanced <span>32 tokens, 48% fewer</span></p><p class="out">The meeting is moved to Wednesday at 3:30 pm. Write a short reminder for the team. Mention that they should bring the Q4 numbers.</p></div>
+      </figure>
+      <figure class="ex" data-level="1" data-in="Write a toast for my sister&#x27;s wedding, um, like two minutes long. Make it funny but, uh, not embarrassing." data-out="Write a toast for my sister&#x27;s wedding about two minutes long. Make it funny but not embarrassing.">
+        <div><p class="lab">You say <span>29 tokens</span></p><p>Write a toast for my sister&#x27;s wedding, um, like two minutes long. Make it funny but, uh, not embarrassing.</p></div>
+        <div><p class="lab">Lean Prompt sends at Light <span>23 tokens, 21% fewer</span></p><p class="out">Write a toast for my sister&#x27;s wedding about two minutes long. Make it funny but not embarrassing.</p></div>
+      </figure>
+      <figure class="ex" data-level="2" data-in="Okay, I want a grocery list for, like, a week of vegetarian dinners for two people. No mushrooms, I really don&#x27;t like them." data-out="I want a grocery list for a week of vegetarian dinners for 2 people. No mushrooms, I don&#x27;t like them.">
+        <div><p class="lab">You say <span>33 tokens</span></p><p>Okay, I want a grocery list for, like, a week of vegetarian dinners for two people. No mushrooms, I really don&#x27;t like them.</p></div>
+        <div><p class="lab">Lean Prompt sends at Balanced <span>27 tokens, 18% fewer</span></p><p class="out">I want a grocery list for a week of vegetarian dinners for 2 people. No mushrooms, I don&#x27;t like them.</p></div>
+      </figure>
+    <h2>Tips</h2>
+    <ul class="tips"><li><b>Correct yourself out loud.</b> "Tuesday, no wait, Wednesday" keeps Wednesday. "Scratch that" or "never mind" drops the sentence before it.</li><li><b>Filler "like" goes, real "like" stays.</b> "It's, like, slow" loses it; "a tool like Notion" and "I like Python" keep it. "Like two minutes" becomes "about 2 minutes".</li><li><b>Say numbers naturally.</b> "Twenty five" becomes 25 at Balanced. Times, dates and versions stay exactly as transcribed.</li><li><b>Pick the level for the job.</b> Light only removes filler and corrections. Balanced also drops politeness and hedges. Max is telegraphic.</li><li><b>Voice is optional.</b> Voice input works in Chrome, Edge and Safari. In Firefox, or anywhere else, type or paste instead; your keyboard's dictation key works too.</li></ul>
+    <p><a class="btn primary" href="../#try=dictation">Open the tool with this example</a></p>
+    <h2>More guides</h2>
+    <ul><li><a href="coding-prompts.html">Coding prompts</a></li><li><a href="email-prompts.html">Email prompts</a></li><li><a href="summarize-research-prompts.html">Summaries and research</a></li><li><a href="prompt-token-counter.html">Token counter</a></li></ul>
+  </div>
+</main>
+<footer class="band">
+  <div class="wrap">
+    <p>Lean Prompt · Open source under the MIT license</p>
+    <ul>
+      <li><a href="../about.html">About</a></li>
+      <li><a href="../privacy.html">Privacy</a></li>
+      <li><a href="../terms.html">Terms</a></li>
+      <li><a href="../contact.html">Contact</a></li>
+      <li><a href="https://github.com/Harshamendu/lean-prompt">GitHub</a></li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>

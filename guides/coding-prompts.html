@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Coding prompts by voice: clean, exact and short · Lean Prompt</title>
+<meta name="description" content="How to dictate coding requests to ChatGPT, Claude or Copilot so the AI gets exact names, versions and constraints, with real before-and-after examples.">
+<link rel="canonical" href="https://leanprompt.org/guides/coding-prompts.html">
+<meta name="theme-color" content="#00463c">
+<link rel="icon" href="../img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../img/icon-180.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Coding prompts by voice: clean, exact and short">
+<meta property="og:description" content="How to dictate coding requests to ChatGPT, Claude or Copilot so the AI gets exact names, versions and constraints, with real before-and-after examples.">
+<meta property="og:url" content="https://leanprompt.org/guides/coding-prompts.html">
+<meta property="og:image" content="https://leanprompt.org/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/styles.css">
+<meta name="google-adsense-account" content="ca-pub-4366898205800899">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4366898205800899" crossorigin="anonymous"></script>
+<script type="module" src="../js/analytics.js"></script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "Coding prompts that keep the details", "description": "How to dictate coding requests to ChatGPT, Claude or Copilot so the AI gets exact names, versions and constraints, with real before-and-after examples.", "url": "https://leanprompt.org/guides/coding-prompts.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Lean Prompt", "url": "https://leanprompt.org/"}}
+</script>
+</head>
+<body>
+<header class="hero band">
+  <div class="wrap">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#e6f5c8"/><rect x="12" y="6" width="8" height="13" rx="4" fill="#00463c"/><path d="M8.5 15a7.5 7.5 0 0 0 15 0M16 22.5V26" stroke="#00463c" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>Lean Prompt</a>
+      <ul>
+        <li><a href="../">Tool</a></li>
+        <li><a href="../#guides">Guides</a></li>
+        <li><a href="../about.html">About</a></li>
+      </ul>
+    </nav>
+    <div class="doc">
+      <p class="crumb"><a href="../#guides">Guides</a></p>
+      <h1>Coding prompts that keep the details</h1>
+      <p class="updated">Spoken coding requests are full of filler, but they also carry the details that matter most: function names, file paths, versions and &quot;don&#x27;t touch this&quot; constraints. Lean Prompt removes the filler and never edits those details, so you can talk through a bug and still send an exact prompt.</p>
+      <p><a class="cta" href="../#try=coding">Try this in Lean Prompt</a></p>
+    </div>
+  </div>
+</header>
+<main class="band">
+  <div class="wrap doc">
+    <h2>Before and after</h2>
+    <p>Real output from Lean Prompt's rules. Every example on this page is checked by the project's automated tests.</p>
+      <figure class="ex" data-level="2" data-in="Hey, so, um, can you review this function for me? It&#x27;s like super slow when the list has, like, ten thousand items. I think maybe the nested loop is the problem. Please don&#x27;t change the function signature, and, uh, keep it compatible with Python 3.9." data-out="Review this function. It&#x27;s super slow when the list has 10000 items. The nested loop is the problem. Don&#x27;t change the function signature and keep it compatible with Python 3.9.">
+        <div><p class="lab">You say <span>68 tokens</span></p><p>Hey, so, um, can you review this function for me? It&#x27;s like super slow when the list has, like, ten thousand items. I think maybe the nested loop is the problem. Please don&#x27;t change the function signature, and, uh, keep it compatible with Python 3.9.</p></div>
+        <div><p class="lab">Lean Prompt sends at Balanced <span>45 tokens, 34% fewer</span></p><p class="out">Review this function. It&#x27;s super slow when the list has 10000 items. The nested loop is the problem. Don&#x27;t change the function signature and keep it compatible with Python 3.9.</p></div>
+      </figure>
+      <figure class="ex" data-level="2" data-in="Can you, um, fix the bug in getUserName? It basically returns undefined when the user has no email." data-out="Fix the bug in getUserName. It returns undefined when the user has no email.">
+        <div><p class="lab">You say <span>26 tokens</span></p><p>Can you, um, fix the bug in getUserName? It basically returns undefined when the user has no email.</p></div>
+        <div><p class="lab">Lean Prompt sends at Balanced <span>19 tokens, 27% fewer</span></p><p class="out">Fix the bug in getUserName. It returns undefined when the user has no email.</p></div>
+      </figure>
+      <figure class="ex" data-level="2" data-in="Please refactor ./src/utils/date.js to use, like, the Intl API, no wait, the Temporal API, and don&#x27;t add any new dependencies." data-out="Refactor ./src/utils/date.js to use the Temporal API, and don&#x27;t add any new dependencies.">
+        <div><p class="lab">You say <span>40 tokens</span></p><p>Please refactor ./src/utils/date.js to use, like, the Intl API, no wait, the Temporal API, and don&#x27;t add any new dependencies.</p></div>
+        <div><p class="lab">Lean Prompt sends at Balanced <span>29 tokens, 28% fewer</span></p><p class="out">Refactor ./src/utils/date.js to use the Temporal API, and don&#x27;t add any new dependencies.</p></div>
+      </figure>
+      <figure class="ex" data-level="3" data-in="I was wondering if you could write a SQL query that, you know, finds customers who ordered more than three times in the last thirty days." data-out="Write SQL query that finds customers who ordered more than 3 times in last 30 days.">
+        <div><p class="lab">You say <span>31 tokens</span></p><p>I was wondering if you could write a SQL query that, you know, finds customers who ordered more than three times in the last thirty days.</p></div>
+        <div><p class="lab">Lean Prompt sends at Max <span>18 tokens, 42% fewer</span></p><p class="out">Write SQL query that finds customers who ordered more than 3 times in last 30 days.</p></div>
+      </figure>
+    <h2>Tips</h2>
+    <ul class="tips"><li><b>Name things exactly.</b> Say the function, file or table name as it appears in the code. Names like <code>getUserName</code> or <code>./src/utils/date.js</code> are protected and pass through untouched.</li><li><b>State the constraints out loud.</b> "Don't change the signature", "no new dependencies", "must run on Python 3.9". Negations and limits are never cut.</li><li><b>Paste code separately.</b> Dictate the instruction, then paste the code under the lean prompt. The code itself doesn't need cleaning, and pasting keeps it exact.</li><li><b>Say what done looks like.</b> "Return only the fixed function" or "explain in three bullets" stops the AI from rewriting the whole file, which saves far more tokens than trimming the prompt.</li><li><b>Correct yourself naturally.</b> "Use the Intl API, no wait, the Temporal API" keeps only the corrected choice.</li></ul>
+    <p><a class="btn primary" href="../#try=coding">Open the tool with this example</a></p>
+    <h2>More guides</h2>
+    <ul><li><a href="email-prompts.html">Email prompts</a></li><li><a href="summarize-research-prompts.html">Summaries and research</a></li><li><a href="voice-dictation-cleanup.html">Dictation cleanup</a></li><li><a href="prompt-token-counter.html">Token counter</a></li></ul>
+  </div>
+</main>
+<footer class="band">
+  <div class="wrap">
+    <p>Lean Prompt · Open source under the MIT license</p>
+    <ul>
+      <li><a href="../about.html">About</a></li>
+      <li><a href="../privacy.html">Privacy</a></li>
+      <li><a href="../terms.html">Terms</a></li>
+      <li><a href="../contact.html">Contact</a></li>
+      <li><a href="https://github.com/Harshamendu/lean-prompt">GitHub</a></li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>

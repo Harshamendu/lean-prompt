@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Lean Prompt: turn speech into short, token-efficient AI prompts</title>
-<meta name="description" content="Speak naturally and get a short, token-efficient prompt for ChatGPT, Claude or any AI. Removes filler words, hedges and self-corrections in your browser. Free, no sign-up.">
+<title>Lean Prompt: speak naturally, send clear AI prompts</title>
+<meta name="description" content="Clean up dictated or typed requests into short, clear prompts for ChatGPT, Claude or any AI. Removes filler and self-corrections in your browser. Free, no sign-up.">
 <link rel="canonical" href="https://leanprompt.org/">
 <meta name="theme-color" content="#00463c">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
@@ -12,12 +12,13 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Lean Prompt: speech to token-efficient AI prompts">
-<meta property="og:description" content="Talk the way you talk. Send the AI only the words that carry meaning.">
+<meta property="og:title" content="Lean Prompt: speak naturally, send clearly">
+<meta property="og:description" content="Clean up dictated or typed requests into short, clear prompts for any AI. Runs in your browser.">
 <meta property="og:url" content="https://leanprompt.org/">
 <meta property="og:image" content="https://leanprompt.org/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-tight-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/styles.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"Lean Prompt","url":"https://leanprompt.org/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Turns spoken or typed requests into short, token-efficient prompts for AI models."}
@@ -25,6 +26,9 @@
 <meta name="google-adsense-account" content="ca-pub-4366898205800899">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4366898205800899" crossorigin="anonymous"></script>
 <script type="module" src="js/app.js"></script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Lean Prompt free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. There's no account, no subscription and no limit. The site is supported by ads."}}, {"@type": "Question", "name": "Does it use AI to shorten my text?", "acceptedAnswer": {"@type": "Answer", "text": "No. It uses a set of rules that run in your browser, so it works instantly and your text never goes to a server of ours. Rules are literal: they remove known filler and patterns but don't rewrite your meaning."}}, {"@type": "Question", "name": "Is my voice recorded or stored?", "acceptedAnswer": {"@type": "Answer", "text": "No. Speech is turned into text by your browser's built-in speech recognition. Depending on your browser, that may be done on your device or by the browser maker's speech service (Google for Chrome, Apple for Safari). Lean Prompt only ever receives the text. See the privacy policy."}}, {"@type": "Question", "name": "Which browsers and devices work?", "acceptedAnswer": {"@type": "Answer", "text": "Voice input works in Chrome, Edge and Safari on laptops, Android and iPhone. Firefox has no built-in speech recognition, so type or use your keyboard's dictation there. Everything else works in every modern browser."}}, {"@type": "Question", "name": "How are tokens counted?", "acceptedAnswer": {"@type": "Answer", "text": "The counts are estimates based on how GPT and Claude tokenizers typically split English text. Exact counts vary slightly by model."}}, {"@type": "Question", "name": "Could it remove something important?", "acceptedAnswer": {"@type": "Answer", "text": "It is built to keep meaning first. Numbers and units, negations like \"not\" and \"don't\", limits like \"only\", \"at least\" and \"or less\", names, dates, quoted text, code, links, emails and file paths are never cut, and hundreds of automated test cases check this. Every cut is marked so you can check it. If something matters, edit the lean prompt (your edits are kept) or switch to a lighter level."}}, {"@type": "Question", "name": "Can I install it like an app?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. On iPhone, tap Share then \"Add to Home Screen\". On Android or desktop Chrome, use \"Install app\" or \"Add to Home screen\" from the browser menu."}}, {"@type": "Question", "name": "Is the code open source?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, it's open source under the MIT license. Ideas for new rules are welcome through the contact page."}}]}
+</script>
 </head>
 <body>
 <a class="skip" href="#tool">Skip to the tool</a>
@@ -35,14 +39,15 @@
       <a class="brand" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#e6f5c8"/><rect x="12" y="6" width="8" height="13" rx="4" fill="#00463c"/><path d="M8.5 15a7.5 7.5 0 0 0 15 0M16 22.5V26" stroke="#00463c" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>Lean Prompt</a>
       <ul>
         <li><a href="#how">How it works</a></li>
+        <li><a href="#guides">Guides</a></li>
         <li><a href="#faq">FAQ</a></li>
         <li><a href="about.html">About</a></li>
       </ul>
     </nav>
     <div class="top">
       <div>
-        <h1>Speech to lean prompts</h1>
-        <p class="sub">Talk the way you talk. Send the AI only the words that carry meaning.</p>
+        <h1>Speak naturally.<br>Send clearly.</h1>
+        <p class="sub">Lean Prompt cleans up dictated or typed requests into short, clear prompts for any AI. The token count shows what you saved.</p>
       </div>
       <div class="ctrls">
         <div class="seg" role="radiogroup" aria-label="Cleanup level" id="seg">
@@ -58,18 +63,18 @@
     </div>
     <div class="meter" id="meter">
       <div class="figs">
-        <div><b id="tRaw">0</b><span>tokens spoken</span></div>
-        <div><b id="tLean">0</b><span>tokens sent</span></div>
-        <div class="save"><b id="tSave">0%</b><span>saved</span></div>
+        <div><b id="tRaw">119</b><span>tokens spoken</span></div>
+        <div><b id="tLean">60</b><span>tokens sent</span></div>
+        <div class="save"><b id="tSave">50%</b><span>saved</span></div>
       </div>
-      <div class="bar" id="bar" aria-hidden="true"><i id="barLean"></i><i id="barCut"></i></div>
+      <div class="bar" id="bar" aria-hidden="true"><i id="barLean" style="width:50.42016806722689%"></i><i id="barCut" style="width:49.57983193277311%"></i></div>
     </div>
     <p class="sr" id="stats" role="status" aria-live="polite"></p>
     <div class="dhead">
       <h2 class="dh" id="h-diff">What changed</h2>
       <div class="legend" aria-hidden="true"><span>Kept</span><s>Cut</s><mark>Rewritten</mark></div>
     </div>
-    <div class="diff" id="diff" tabindex="-1" aria-labelledby="h-diff"></div>
+    <div class="diff" id="diff" tabindex="-1" aria-labelledby="h-diff"><span class="c">Um,</span> <span class="c">hey,</span> <span class="c">so</span> <span class="c">basically</span> <span class="c">I</span> <span class="c">was</span> <span class="c">wondering</span> <span class="c">if</span> <span class="c">you</span> <span class="c">could,</span> <span class="c">like,</span> <span class="c">help</span> <span class="c">me</span> Write a Python script that <span class="c">you</span> <span class="c">know,</span> reads a CSV file and <span class="c">uh,</span> removes duplicate rows. <span class="c">Actually,</span> <span class="c">I</span> <span class="c">mean,</span> It should keep the first occurrence of each row. <span class="c">And,</span> <span class="c">um,</span> <span class="c">can</span> <span class="c">you</span> <span class="c">make</span> <span class="c">sure</span> <span class="a">Ensure</span> it works for files that are <span class="c">like,</span> <span class="c">really</span> <span class="c">really</span> big, maybe <span class="c">five</span> <span class="c">hundred</span> <span class="a">500</span> megabytes or so. <span class="c">Oh</span> <span class="c">and</span> <span class="c">please</span> Add comments. <span class="c">thank</span> <span class="c">you</span> <span class="c">so</span> <span class="c">much.</span> Use <span class="c">pandas,</span> <span class="c">no</span> <span class="c">wait,</span> <span class="c">use</span> the standard csv module so there are no dependencies.</div>
   </div>
 </header>
 
@@ -80,12 +85,12 @@
     <div class="wrap cols">
       <section class="pane" aria-labelledby="h-said">
         <div class="ph"><h2 id="h-said"><label for="raw">What you said</label></h2></div>
-        <textarea id="raw" spellcheck="true" rows="6" placeholder="Tap the mic, or type or paste here. On iPhone you can also use the keyboard's mic key."></textarea>
+        <textarea id="raw" spellcheck="true" rows="6" placeholder="Tap the mic, or type or paste here. On iPhone you can also use the keyboard's mic key.">Um, hey, so basically I was wondering if you could, like, help me write a Python script that, you know, reads a CSV file and, uh, removes duplicate rows. Actually, I mean, it should keep the first occurrence of each row. And, um, can you make sure it works for files that are, like, really really big, maybe five hundred megabytes or so? Oh and please add comments, thank you so much. Use pandas, no wait, use the standard csv module so there are no dependencies.</textarea>
         <p class="note" id="micNote" role="status"></p>
       </section>
       <section class="pane" aria-labelledby="h-lean">
         <div class="ph"><h2 id="h-lean"><label for="lean">Lean prompt <span class="tag">editable</span></label></h2><span class="src" id="src">Balanced cleanup</span></div>
-        <textarea id="lean" spellcheck="false" rows="6" aria-describedby="editNote"></textarea>
+        <textarea id="lean" spellcheck="false" rows="6" aria-describedby="editNote">Write a Python script that reads a CSV file and removes duplicate rows. It should keep the first occurrence of each row. Ensure it works for files that are big, maybe 500 megabytes or so. Add comments. Use the standard csv module so there are no dependencies.</textarea>
         <div class="edited" id="edited" hidden>
           <p id="editNote">You edited the lean prompt, so changes to the input or settings won't overwrite it.</p>
           <button type="button" class="btn" id="regen">Regenerate</button>
@@ -118,7 +123,7 @@
       <h2 id="h-how">How it works</h2>
       <div class="steps">
         <div><b>1</b><h3>Speak or paste</h3><p>Tap the mic and describe what you want from the AI the way you'd say it to a person. Typing or pasting works too.</p></div>
-        <div><b>2</b><h3>Filler gets cut</h3><p>Lean Prompt removes words that cost tokens but carry no meaning, and marks every cut so you can check nothing important went.</p></div>
+        <div><b>2</b><h3>It gets cleaned up</h3><p>Lean Prompt removes filler, false starts and words that carry no meaning, keeps every name, number and constraint, and marks every cut so you can check it.</p></div>
         <div><b>3</b><h3>Copy and send</h3><p>Copy the lean prompt into ChatGPT, Claude, Gemini or any other AI. Optionally ask for a short answer to save on the reply too.</p></div>
       </div>
     </div>
@@ -175,6 +180,14 @@
         <h2>Why tokens matter</h2>
         <p>AI models read and write in tokens, pieces of words about four characters long in English. Paid APIs charge per token, chat apps limit how much fits in a conversation, and longer prompts take longer to answer. Shorter prompts with the same meaning help on all three.</p>
       </div>
+    </div>
+  </section>
+
+  <section class="band content" id="guides" aria-labelledby="h-guides">
+    <div class="wrap">
+      <h2 id="h-guides">Guides</h2>
+      <p>Real before-and-after examples for the prompts people dictate most.</p>
+      <ul class="guides"><li><a href="guides/coding-prompts.html"><b>Coding prompts</b><span>How to dictate coding requests to ChatGPT, Claude or Copilot so the AI gets exact names, versions and constraints, with real before-and-after examples.</span></a></li><li><a href="guides/email-prompts.html"><b>Email prompts</b><span>How to ask an AI to write emails by voice: who it is for, what you want, the tone and the deadline. Real before-and-after examples from Lean Prompt.</span></a></li><li><a href="guides/summarize-research-prompts.html"><b>Summaries and research</b><span>How to ask an AI for summaries and research by voice: audience, length limit, format and what to keep. Real before-and-after examples.</span></a></li><li><a href="guides/voice-dictation-cleanup.html"><b>Dictation cleanup</b><span>How Lean Prompt cleans up voice dictation: filler words, filler &quot;like&quot;, stutters and self-corrections like &quot;no wait&quot; and &quot;scratch that&quot;, in your browser.</span></a></li><li><a href="guides/prompt-token-counter.html"><b>Token counter</b><span>What AI tokens are, how Lean Prompt estimates prompt tokens, why replies usually cost more than prompts, and practical ways to use fewer tokens.</span></a></li></ul>
     </div>
   </section>
 

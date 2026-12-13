@@ -49,7 +49,7 @@ const PROTECT = [
   /\b[\w-]+\.(?:py|js|mjs|ts|tsx|jsx|json|csv|tsv|md|txt|html|css|java|rb|go|rs|cpp|c|h|cs|php|swift|kt|sql|yaml|yml|xml|pdf|docx?|xlsx?|pptx?|png|jpe?g|gif|svg|sh|env|toml|ini|log|ipynb|lock)\b/gi, // file names
   /\b\d{4}-\d{2}-\d{2}(?:[T ]\d{2}:\d{2}(?::\d{2})?)?\b/g,  // ISO dates
   /\b\d{1,2}\/\d{1,2}(?:\/\d{2,4})?\b/g,                    // 3/4, 3/4/2027
-  /\b\d{1,2}:\d{2}(?:\s?[ap]\.?m\.?)?/gi,                   // times
+  /\b\d{1,2}:\d{2}(?:\s?(?:[ap]m\b|[ap]\.m\.(?=\s*[a-z,])))?/gi,                   // times
   /\b(?:e\.g|i\.e|etc|vs|approx|incl)\./gi,                 // abbreviations (keep the dots)
   /\b[a-z]+[A-Z]\w*\b|\b[A-Za-z]\w*_\w+\b/g                 // camelCase and snake_case identifiers
 ];
@@ -91,7 +91,7 @@ const likeNumber = (rest) => BOUND_AFTER.test(rest) ? '' : 'about';
 // ---------- markers ----------
 // Removed fillers leave a marker (M) so the commas around them can be resolved together.
 const M = '\u0001';
-const FW = /^(?:that|and|or|but|to|the|a|an|is|are|was|were|for|with|of|in|on|at|so|if|be|my|your|could|would|can|will|i|you|please)$/i;
+const FW = /^(?:that|and|or|but|to|the|a|an|is|are|was|were|for|with|of|in|on|at|so|if|be|been|being|my|your|could|would|can|will|should|must|might|may|do|does|did|has|have|had|get|got|need|needs|take|takes|than|under|over|around|about|by|from|into|as|i|you|please)$/i;
 // A comma next to a removed filler is usually a speech artifact ("the button, um, bigger").
 // It is kept when it still separates something: before a number, a name, a new clause,
 // after "first/then/finally", or inside a comma list ("eggs, um, milk, and bread").
@@ -101,7 +101,7 @@ function clean(s) {
   return s.replace(/(\w*)(\s*,)?\s*((?:\u0001\s*,?\s*)+)/g, (m, prev, commaBefore, run, off, str) => {
     const commaAfter = run.includes(',');
     let keep = false;
-    if (prev && !FW.test(prev) && (commaBefore || commaAfter)) {
+    if (prev && !FW.test(prev) && !TASKVERB_RE.test(prev) && (commaBefore || commaAfter)) {
       const rest = str.slice(off + m.length);
       keep = SEQ.test(prev) || CLAUSE_AFTER.test(rest) || /^\s*[A-Z]/.test(rest) ||
         (!!commaBefore && commaAfter && /^[^.!?]*,\s*(?:and|or)\s/.test(rest));
@@ -179,7 +179,7 @@ const RULES = [
     if (/ly$/.test(next) || INTENSIFIER.test(next) || TASKVERB_RE.test(next)) return w;
     return m;
   }, 1, true),
-  R(new RegExp('\\b(get|gets|got|have|has|had|need|needs|take|takes|took|cost|costs|weigh|weighs|spend|spent|make|makes|made|for|of|with|at|by|around|over|under|than)\\s+like(?=\\s+(?:about |around )?(?:[\\d\\uF000-\\uF8FF]|' + NW + '\\b))', 'gi'),
+  R(new RegExp('\\b(get|gets|got|have|has|had|need|needs|take|takes|took|cost|costs|weigh|weighs|spend|spent|make|makes|made|for|of|with|at|by|in|within|into|to|about|around|over|under|than)\\s+like(?=\\s+(?:about |around )?(?:[\\d\\uF000-\\uF8FF]|' + NW + '\\b))', 'gi'),
     (m, w, ...a) => { const x = likeNumber(after(a, m)); return w + (x ? ' ' + x : ''); }, 1, true),
   R(/(^\s*|[.!?]\s+|,\s+)like\s+(?=(?:about |around )?(?:\d|\b(?:one|two|three|four|five|six|seven|eight|nine|ten|twenty|thirty|forty|fifty|hundred)\b))/gi,
     (m, pre, ...a) => pre + (likeNumber(after(a, m)) ? 'about ' : ''), 1, true),
@@ -192,12 +192,14 @@ const RULES = [
 
   // ---- Balanced: greetings, politeness, request openers, hedges
   R(/(^\s*|[.!?]\s+)(?:hey|hi|hello|good (?:morning|afternoon|evening))(?:\s+there)?(?:,?\s*(?:claude|chatgpt|gpt|gemini|copilot|assistant))?\s*(?:[,!.]|(?=\s+(?:can|could|would|will|so|um|i|please|quick)\b))/gi, '$1' + M, 2),
+  R('LEADS', null, 2),
   R(new RegExp('(^\\s*|[.!?]\\s+|,\\s+)(?:i was wondering if |i\'m wondering if |i wonder if )?(?:you could|could you|can you|would you|will you)(?:\\s+please)?\\s+((?:also |just |quickly |now )?' + VERB + '\\b[^.?!]*)\\?', 'gi'), '$1$2.', 2),
   R(new RegExp('(^\\s*|[.!?]\\s+)is (?:it|there any way) possible (?:for you )?to\\s+(' + VERB + '\\b[^.?!]*)\\?', 'gi'), '$1$2.', 2),
-  R(new RegExp('\\b(?:i was wondering if you could|i\'m wondering if you could|is there any way you could|i(?:\'d| would) like you to|i want you to|i need you to|could you|can you|would you|will you)(?:\\s+please)?\\s+(?=(?:also |just |quickly |now )?' + VERB + '\\b)', 'gi'), M, 2),
+  R(new RegExp('\\b(?:i was wondering if you could|i\'m wondering if you could|is there any way you could|i(?:\'d| would) like you to|i want you to|i need you to|could you|can you|would you|will you)(?:\\s+please)?\\s+(?=(?:also |just |quickly |now )?' + VERB + '\\b)', 'gi'), M + '\u0004', 2),
+  R('REQUEST_END', null, 2),
   R(/\bplease\b/gi, M, 2),
-  R(/\b(?:thank you|thanks)(?: so much| very much| a lot| in advance| for (?:your|the) help| for helping)?\b(?!\s+to\b)(?:\s*[!.])?|\b(?:i (?:really )?appreciate (?:it|that|your help)|much appreciated)\b(?:\s*[!.])?/gi,
-    m => /[!.]$/.test(m) ? M + '.' : M, 2),
+  R(/\b(?:thank you|thanks)(?: so much| very much| a lot| in advance| for (?:your|the) help| for helping)?\b(?!\s+(?:to|for)\b)(?:\s*[!.])?|\b(?:i (?:really )?appreciate (?:it|that|your help)|much appreciated)\b(?:\s*[!.])?/gi,
+    (m, ...a) => /\b(?:say|says|saying|said|send|sends|sending|express|expressing|give|giving|a|the|my|our|with|of|to|and|big|special|many)\s+$/i.test(before(a)) ? m : /[!.]$/.test(m) ? M + '.' : M, 2),
   R(/\b(?:i think|i guess|i feel like|i believe|i suppose)(?:\s+that)?\b/gi, M, 2),
   R(/\b(?:if that makes sense|does that make sense|if possible|if you can(?!['’]t|not)|if you don't mind|to be honest|in my opinion)\b/gi, M, 2),
   R(new RegExp('\\b(?:maybe|perhaps|possibly)\\b(?!\\s+(?:not|no|never|\\d|' + NW + '\\b|a few|a couple|around|about|more|less|fewer))', 'gi'), M, 2),
@@ -293,6 +295,7 @@ function compress(text, level) {
     if (r.re === 'CORRECTIONS') { s = corrections(s); continue; }
     if (r.re === 'LEADS') { s = stripLeads(s); continue; }
     if (r.re === 'CLEAN') { s = clean(s); continue; }
+    if (r.re === 'REQUEST_END') { s = stripLeads(s.replace(/\u0004([^.!?]*)\?/g, '$1.').replace(/\u0004/g, '')); continue; }
     s = s.replace(r.re, r.to);
     if (!r.mark) s = clean(s);
   }

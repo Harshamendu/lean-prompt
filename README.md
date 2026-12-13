@@ -67,6 +67,23 @@ To run your own copy: fork the repo, go to **Settings → Pages → Build and de
 
 Cloudflare Pages or Netlify also work: point them at the repository, no build command, output directory `/`.
 
+## Guides and prefilled examples
+
+`guides/` holds five static pages (coding, email, summaries and research, dictation cleanup, token counting). Their before-and-after examples are real engine output, tagged with `data-in` / `data-out` / `data-level`, and `test/copy.test.js` checks them on every run. Each page links to the tool with `#try=<name>`, which loads one of the fixed examples in `js/examples.js`. Only those built-in texts can be loaded this way; nothing from the URL itself is ever put into the page.
+
+## Prerendered first paint
+
+`index.html` contains the default example already processed (text boxes, marked-up panel, token counts), so the page has no layout shift while the script loads. After changing the engine or the default example, run `npm run prerender`; `test/prerender.test.js` fails if `index.html` is out of date.
+
+## Privacy-preserving analytics (optional)
+
+`js/analytics.js` can count page views plus two anonymous events (`copy-<level>` when Copy is pressed, `level-<level>` when the level is changed) with [GoatCounter](https://www.goatcounter.com/). It never sends prompt text and sets no cookies. It is off until you:
+
+1. Create a free account at goatcounter.com (for example with the code `leanprompt`).
+2. Set `GOATCOUNTER` in `js/analytics.js` to `https://<code>.goatcounter.com/count` and push.
+
+The privacy policy already describes exactly what is counted.
+
 ## Monetizing with Google AdSense
 
 AdSense is connected: publisher ID `ca-pub-4366898205800899` is in the `<head>` of every page (script and `google-adsense-account` meta tag) and in `ads.txt`.
