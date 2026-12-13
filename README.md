@@ -46,11 +46,18 @@ npm start            # or: python3 -m http.server 8080
 
 The microphone works on `localhost` and on any `https://` site.
 
-Run the tests (Node 18+):
+Run the tests (Node 18+, no install needed):
 
 ```bash
 npm test
 ```
+
+The suite runs on every push and pull request (`.github/workflows/test.yml`) and covers:
+
+- `test/corpus.js` + `test/golden.test.js`: 119 realistic spoken prompts with hand-written expected output at Light, Balanced and Max, plus idempotence and "higher level is never longer" checks.
+- `test/protected.test.js`: protected spans that must survive every level unchanged (numbers and units, negations, constraints such as "only", "at least", "or less", names, dates and times, quoted text, code, URLs, emails, file paths), legitimate "like" that must stay, filler "like" that must go, and a check that no level invents words.
+- `test/copy.test.js`: every example shown on the site (`data-in` / `data-out` / `data-level` in `index.html`) is checked against the engine, so the copy can never promise more than the rules do.
+- `test/engine.test.js`: smaller unit tests.
 
 ## Deploy (free)
 
@@ -79,7 +86,13 @@ The privacy policy already includes the advertising-cookie disclosure that AdSen
 
 ## How it works
 
-`js/engine.js` applies an ordered list of regular-expression rules, each tagged with the minimum level it runs at, then tidies punctuation and capitalization. Removed fillers leave a marker so commas around them can be resolved sensibly. `diff()` aligns the original and lean word lists (longest common subsequence) for the marked-up view. Token counts are a heuristic close to GPT and Claude tokenizers for English.
+`js/engine.js` runs in this order:
+
+1. **Protect.** Quoted text, code, URLs, emails, file paths, identifiers, dates, times and decimals are swapped for placeholder characters, so no rule can touch them. They are restored at the end.
+2. **Rules.** An ordered list of regular-expression rules, each tagged with the minimum level it runs at. Removed fillers leave a marker so the commas around them can be resolved sensibly (kept before a number, a name or a new clause, dropped when they were only speech pauses).
+3. **Tidy.** Punctuation, spacing and capitalization.
+
+Meaning safety beats token savings: request openers ("can you") are only dropped when a task verb follows, "really" stays after a negation, "maybe" stays before a number, "just" is never removed, and "like" is only removed in clear filler positions. `diff()` aligns the original and lean word lists (longest common subsequence) for the marked-up view. Token counts are a heuristic close to GPT and Claude tokenizers for English.
 
 ## Contributing
 

@@ -105,29 +105,32 @@
     <div class="wrap twocol">
       <div>
         <h2 id="h-cut">What gets cut</h2>
-        <p>Spoken requests are full of words a model doesn't need. Each one is a token you pay for, in money or in context window.</p>
+        <p>Spoken requests are full of words a model doesn't need. Each one is a token you pay for, in money or in context window. Every example below is checked against the real rules by the project's tests.</p>
         <div class="scroll">
           <table>
-            <thead><tr><th>Kind</th><th>You say</th><th>Sent</th></tr></thead>
+            <thead><tr><th>Kind</th><th>Level</th><th>You say</th><th>Sent</th></tr></thead>
             <tbody>
-              <tr><td>Filler</td><td><s>um, like, you know, basically</s></td><td>nothing</td></tr>
-              <tr><td>Politeness</td><td><s>Hey, could you please</s> summarize this?</td><td>Summarize this.</td></tr>
-              <tr><td>Self-corrections</td><td>Use <s>pandas, no wait, use</s> the csv module</td><td>Use the csv module</td></tr>
-              <tr><td>Wordy phrases</td><td>in order to, due to the fact that</td><td>to, because</td></tr>
-              <tr><td>Number words</td><td>five hundred megabytes</td><td>500 megabytes</td></tr>
-              <tr><td>Hedges</td><td><s>I think maybe</s> add tests</td><td>Add tests</td></tr>
+              <tr data-level="1" data-in="Um, basically, write a haiku, you know." data-out="Write a haiku."><td>Filler</td><td>Light</td><td><s>Um, basically,</s> write a haiku<s>, you know</s>.</td><td>Write a haiku.</td></tr>
+              <tr data-level="1" data-in="The app is, like, really slow." data-out="The app is really slow."><td>Filler "like"</td><td>Light</td><td>The app is<s>, like,</s> really slow.</td><td>The app is really slow.</td></tr>
+              <tr data-level="1" data-in="Use pandas, no wait, use the csv module." data-out="Use the csv module."><td>Self-corrections</td><td>Light</td><td>Use <s>pandas, no wait, use</s> the csv module.</td><td>Use the csv module.</td></tr>
+              <tr data-level="2" data-in="Hey, could you please summarize this?" data-out="Summarize this."><td>Politeness</td><td>Balanced</td><td><s>Hey, could you please</s> summarize this?</td><td>Summarize this.</td></tr>
+              <tr data-level="2" data-in="I think maybe add tests." data-out="Add tests."><td>Hedges</td><td>Balanced</td><td><s>I think maybe</s> add tests.</td><td>Add tests.</td></tr>
+              <tr data-level="2" data-in="In order to save time, make sure it's short." data-out="To save time, ensure it's short."><td>Wordy phrases</td><td>Balanced</td><td>In order to save time, make sure it's short.</td><td>To save time, ensure it's short.</td></tr>
+              <tr data-level="2" data-in="Keep it to five hundred words." data-out="Keep it to 500 words."><td>Number words</td><td>Balanced</td><td>Keep it to five hundred words.</td><td>Keep it to 500 words.</td></tr>
+              <tr data-level="3" data-in="I like Python, not Java. Don't use just one file." data-out="I like Python, not Java. Don't use just one file."><td>Kept on purpose</td><td>All</td><td>I like Python, not Java. Don't use just one file.</td><td>Unchanged: real "like", negations and limits stay.</td></tr>
             </tbody>
           </table>
         </div>
+        <p>Never cut: numbers and units, "not" and "don't", limits like "only", "at least" and "or less", names, dates, quoted text, code, links, emails and file paths. When a word might carry meaning, it stays.</p>
       </div>
       <div>
         <h2>Three levels</h2>
         <h3>Light</h3>
-        <p>Removes filler, stutters and self-corrections only. Your wording stays almost exactly as spoken.</p>
+        <p>Removes filler ("um", "basically", filler "like"), stutters and self-corrections ("no wait", "scratch that"). Greetings, politeness and hedges stay, so your wording reads almost exactly as spoken.</p>
         <h3>Balanced</h3>
-        <p>Also drops greetings, thanks, hedges and request openers like "can you", and shortens wordy phrases. Best for everyday use.</p>
+        <p>Also drops greetings, thanks, "please", hedges like "I think" and "maybe", and request openers like "can you" when a task follows. Shortens wordy phrases and writes numbers as digits. Best for everyday use.</p>
         <h3>Max</h3>
-        <p>Also drops articles and restates common tasks directly: "analyze this post and determine whether it contains misinformation" becomes "Analyze this post: contains misinformation?"</p>
+        <p data-level="3" data-in="Please analyze this post and determine whether it contains misinformation." data-out="Analyze post: contains misinformation?">Also drops articles and restates common tasks tersely: "Please analyze this post and determine whether it contains misinformation" becomes "Analyze post: contains misinformation?"</p>
       </div>
     </div>
     <!-- Ad slot 2: paste an AdSense in-article or display ad unit inside this div. -->

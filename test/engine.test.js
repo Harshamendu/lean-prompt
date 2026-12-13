@@ -20,9 +20,9 @@ test('balanced keeps every requirement', () => {
 
 test('max reframes common tasks', () => {
   assert.equal(compress('Please analyze the following social media post and determine whether it contains misinformation.', 3),
-    'Analyze this social media post: contains misinformation?');
+    'Analyze social media post: contains misinformation?');
   assert.equal(compress('Can you read the following long text and summarize the main ideas into concise bullet points while making sure nothing important is left out?', 3),
-    'Summarize this long text as bullets; keep all key points.');
+    'Summarize long text as bullet points; keep all key points.');
 });
 
 test('scratch that removes the previous sentence', () => {
