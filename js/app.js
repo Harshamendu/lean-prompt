@@ -36,10 +36,28 @@ function autosize(el) {
   el.style.height = (el.scrollHeight + 4) + 'px';
 }
 
-let statsTimer = 0, lastStats = '';
-function announce(text) {
+// Live region for the token stats. It always announces the latest state: immediately after a
+// discrete action (level, reply length, regenerate, clear, dictation), and after a short pause
+// while the user is typing so each keystroke isn't read out.
+let statsTimer = 0, statsText = '', typing = false;
+function announce(text, now = !typing) {
+  statsText = text;
   clearTimeout(statsTimer);
-  statsTimer = setTimeout(() => { if (text !== lastStats) { stats.textContent = text; lastStats = text; } }, 900);
+  const write = () => { if (stats.textContent !== statsText) stats.textContent = statsText; };
+  if (now) write(); else statsTimer = setTimeout(write, 700);
+}
+
+// The edited-state banner and its description exist only while a manual edit exists.
+function setEdited(on) {
+  edited = on;
+  const show = on && lean.value !== generated;
+  editedBar.hidden = !show;
+  if (show) lean.setAttribute('aria-describedby', 'editNote'); else lean.removeAttribute('aria-describedby');
+  meter.classList.toggle('manual', show);
+  $('lblLean').textContent = show ? 'tokens in your edit' : 'tokens sent';
+  $('lblSave').textContent = show ? 'saved, with your edit' : 'saved';
+  $('h-diff').textContent = show ? 'What changed, including your edits' : 'What changed';
+  $('editStats').hidden = !show;
 }
 
 function render() {
@@ -55,7 +73,7 @@ function render() {
     $('barLean').style.width = '0%';
     $('barCut').style.width = '0%';
     diffEl.innerHTML = '<span class="p">Speak or type a request. The words that get cut will be marked here.</span>';
-    announce('');
+    announce('No text yet. Token counts cleared.');
     return;
   }
   const {tr, tl, kept, saved} = count(r, l);
@@ -64,7 +82,9 @@ function render() {
   $('tSave').textContent = saved + '%';
   $('barLean').style.width = kept + '%';
   $('barCut').style.width = (100 - kept) + '%';
-  announce(`${tl} of ${tr} tokens kept, ${saved}% saved.`);
+  announce(edited && l !== generated
+    ? `Your edited prompt: ${tl} of ${tr} tokens, ${saved}% fewer than what you said.`
+    : `${tl} of ${tr} tokens kept, ${saved}% saved.`);
   let html = diffHTML(r, l);
   if (partial) html += ' <span class="p">' + esc(partial) + '</span>';
   diffEl.innerHTML = html;
@@ -74,11 +94,8 @@ function render() {
 // Regenerate the lean prompt. Manual edits are never overwritten unless the user asks (force).
 function run(force = false) {
   generated = raw.value.trim() ? compress(raw.value, level) + lenSel.value : '';
-  if (!edited || force) {
-    lean.value = generated;
-    edited = false;
-  }
-  editedBar.hidden = !edited || lean.value === generated;
+  if (!edited || force) lean.value = generated;
+  setEdited(edited && !force && lean.value !== generated);
   src.textContent = NAMES[level] + ' cleanup';
   next.hidden = true;
   autosize(raw);
@@ -111,19 +128,21 @@ seg.addEventListener('keydown', e => {
   seg.children[n - 1].focus();
 });
 
-raw.addEventListener('input', () => { store.set('raw', raw.value); run(); });
+raw.addEventListener('input', () => { typing = true; store.set('raw', raw.value); run(); typing = false; });
 lean.addEventListener('input', () => {
-  edited = lean.value !== generated;
-  editedBar.hidden = !edited;
+  typing = true;
+  setEdited(lean.value !== generated);
   next.hidden = true;
   autosize(lean);
   render();
+  typing = false;
 });
 lenSel.addEventListener('change', () => { store.set('len', lenSel.value); run(); });
 $('regen').addEventListener('click', () => { run(true); lean.focus(); });
 $('clear').addEventListener('click', () => {
-  raw.value = ''; store.set('raw', ''); partial = ''; edited = false;
+  raw.value = ''; store.set('raw', ''); partial = '';
   run(true);
+  announce('Cleared. Type or speak a new request.', true);
   raw.focus();
 });
 window.addEventListener('resize', () => { autosize(raw); autosize(lean); });
@@ -134,14 +153,25 @@ window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); instal
 const standalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
 
+// Copy with the Clipboard API, falling back to a selection copy; the visible label shows the result.
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch { /* fall back */ }
+  try {
+    lean.focus(); lean.select();
+    return document.execCommand('copy');
+  } catch { return false; }
+}
+let labelTimer = 0;
+function setCopyLabel(text) {
+  copyBtn.textContent = text;
+  clearTimeout(labelTimer);
+  labelTimer = setTimeout(() => { copyBtn.textContent = 'Copy prompt'; }, 2000);
+}
 copyBtn.addEventListener('click', async () => {
   if (copyBtn.disabled) return;
-  let ok = true;
-  try { await navigator.clipboard.writeText(lean.value); }
-  catch { ok = false; lean.focus(); lean.select(); }
-  copyBtn.textContent = ok ? 'Copied' : 'Selected: press copy';
-  setTimeout(() => { copyBtn.textContent = 'Copy prompt'; }, 1600);
-  if (!ok) return;
+  const ok = await copyText(lean.value);
+  if (!ok) { lean.focus(); lean.select(); setCopyLabel('Selected: press Ctrl+C'); return; }
+  setCopyLabel('Copied');
   track('copy-' + NAMES[level].toLowerCase());
   $('install').hidden = !installEvent || standalone();
   $('iosHint').hidden = !isIOS || standalone() || Number(store.get('hints') || 0) >= 3;

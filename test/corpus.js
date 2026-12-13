@@ -168,7 +168,7 @@ export const OPENERS = [
   ['I was wondering if you could explain how vaccines work.',
    'I was wondering if you could explain how vaccines work.', 'Explain how vaccines work.', 'Explain how vaccines work.'],
   ['Would you mind proofreading my essay?',
-   'Would you mind proofreading my essay?', 'Would you mind proofreading my essay?', 'Would you mind proofreading essay?'],
+   'Would you mind proofreading my essay?', 'Proofread my essay.', 'Proofread essay.'],
   ['Please convert this table to markdown, thanks!',
    'Please convert this table to markdown, thanks!', 'Convert this table to markdown.', 'Convert table to markdown.'],
   ['Hey ChatGPT, I need you to rewrite this paragraph so it sounds friendlier.',
@@ -191,6 +191,41 @@ export const OPENERS = [
    'Please make it shorter.', 'Make it shorter.', 'Make it shorter.'],
   ['Good morning! Could you summarize the overnight alerts?',
    'Good morning! Could you summarize the overnight alerts?', 'Summarize the overnight alerts.', 'Summarize overnight alerts.']
+];
+
+// Request-opener variants: converted to a direct instruction only when a task verb follows.
+export const OPENER_VARIANTS = [
+  ['I was wondering if you could maybe explain, like, really simply why the sky is blue, in, you know, three sentences or less?',
+   'I was wondering if you could maybe explain really simply why the sky is blue, in three sentences or less?',
+   'Explain really simply why the sky is blue, in 3 sentences or less.',
+   'Explain really simply why sky is blue: 3 sentences or less.'],
+  ['I was wondering if you can summarize this thread?',
+   'I was wondering if you can summarize this thread?', 'Summarize this thread.', 'Summarize thread.'],
+  ['Do you think you could write a short bio for me?',
+   'Do you think you could write a short bio for me?', 'Write a short bio.', 'Write short bio.'],
+  ['I wanted to ask if you could summarize this thread.',
+   'I wanted to ask if you could summarize this thread.', 'Summarize this thread.', 'Summarize thread.'],
+  ['Would you mind reviewing my cover letter?',
+   'Would you mind reviewing my cover letter?', 'Review my cover letter.', 'Review cover letter.'],
+  ['Would you mind writing, um, a haiku about rain?',
+   'Would you mind writing a haiku about rain?', 'Write a haiku about rain.', 'Write haiku about rain.'],
+  ['Would it be possible to export this as a CSV?',
+   'Would it be possible to export this as a CSV?', 'Export this as a CSV.', 'Export as CSV.'],
+  ['Could you possibly fix the login bug?',
+   'Could you possibly fix the login bug?', 'Fix the login bug.', 'Fix login bug.'],
+  ["I'm hoping you could draft a short agenda.",
+   "I'm hoping you could draft a short agenda.", 'Draft a short agenda.', 'Draft short agenda.'],
+  // no clear task follows: keep the opener
+  ['I was wondering if you could see images?',
+   'I was wondering if you could see images?', 'I was wondering if you could see images?', 'I was wondering if you could see images?'],
+  ['I was wondering if you can see images?',
+   'I was wondering if you can see images?', 'I was wondering if you can see images?', 'I was wondering if you can see images?'],
+  ['Do you think you could ever trust an AI?',
+   'Do you think you could ever trust an AI?', 'Do you think you could ever trust an AI?', 'Do you think you could ever trust AI?'],
+  ['Would you mind if I share my screen?',
+   'Would you mind if I share my screen?', 'Would you mind if I share my screen?', 'Would you mind if I share screen?'],
+  ['You can use tabs or spaces.',
+   'You can use tabs or spaces.', 'You can use tabs or spaces.', 'You can use tabs or spaces.']
 ];
 
 export const MULTI = [
@@ -298,4 +333,4 @@ export const MIXED = [
    'You must never store passwords in plain text, so hash them with at least twelve rounds.', 'You must never store passwords in plain text, so hash them with at least 12 rounds.', 'You must never store passwords in plain text, so hash them with at least 12 rounds.']
 ];
 
-export const ALL = [...FILLER, ...HEDGES, ...CORRECTIONS, ...NUMBERS, ...PHRASES, ...OPENERS, ...MULTI, ...LIKE, ...MIXED];
+export const ALL = [...FILLER, ...HEDGES, ...CORRECTIONS, ...NUMBERS, ...PHRASES, ...OPENERS, ...OPENER_VARIANTS, ...MULTI, ...LIKE, ...MIXED];

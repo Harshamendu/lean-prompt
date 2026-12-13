@@ -77,6 +77,18 @@ const restore = (s, spans) => s.replace(/[-]/g, c => {
 const VERB = '(?:write|summari[sz]e|explain|help|make|create|generate|give|list|draft|translate|fix|review|check|find|tell|show|rewrite|edit|add|remove|delete|update|convert|compare|suggest|recommend|build|design|plan|analy[sz]e|debug|refactor|format|outline|describe|calculate|sort|organi[sz]e|proofread|shorten|expand|brainstorm|prepare|turn|change|clean|correct|improve|optimi[sz]e|answer|teach|walk|read|reply|respond|test|document|simplify|break|split|merge|extract|identify|name|come|put|use|keep|send|schedule|book|create|set|look|go|run|implement|install|search|research|draw|plot|compose|polish|paraphrase|tighten|cut|rename|count|estimate|predict|classify|label|tag|grade|score|rank|evaluate|assess|export|import|save|print|download|upload|share|automate|deploy|migrate|scrape|parse|validate|visuali[sz]e|chart|map|transcribe|cite|annotate|highlight|act|pretend|imagine|play|be|assume|consider|focus|start|stop|continue|avoid|treat|ask|email|text|call|remind|order|pick|choose|decide)';
 const TASKVERB_RE = new RegExp('^' + VERB + '$', 'i');
 const INTENSIFIER = /^(?:super|so|really|very|totally|completely|pretty|crazy|insanely|way|too|kinda|sorta|broken|slow|fast|bad|terrible|huge|tiny|big|small|weird|impossible|useless|awful|amazing|perfect|wrong|stuck|done|finished|ready|confusing|messy|ugly)$/i;
+// Request openers. "you can / you'd" only count after a lead-in ("I was wondering if you can"),
+// so a statement like "You can use tabs." is never turned into an instruction.
+const OPENER = '(?:(?:(?:i was wondering|i\'m wondering|i wonder|i wanted to ask|i wanted to know|i was going to ask) if |(?:i was hoping|i\'m hoping)(?: that)? |do you think |is there any way )(?:you could|you can|you would|you\'d|could you|can you)|(?:could|can|would|will) you)(?: possibly)?(?: be able to)?';
+const OPEN_FILL = '(?:\\s+(?:please|maybe|perhaps|possibly|kindly))*';
+// Adverbs that carry an instruction: never dropped, and "really/very" in front of them stays.
+const INSTRUCTION_ADV = /^\s*(?:simply|briefly|exactly|only|never|always|clearly|concisely|carefully|thoroughly|precisely|step by step|in detail)\b/i;
+// "proofreading" -> "proofread", "writing" -> "write", "debugging" -> "debug"
+function baseVerb(g) {
+  const stem = g.toLowerCase().slice(0, -3);
+  for (const c of [stem, stem + 'e', stem.slice(0, -1)]) if (c.length > 1 && TASKVERB_RE.test(c)) return c;
+  return '';
+}
 const NEG_BEFORE = /\b(?:not|never|no|don't|doesn't|didn't|isn't|aren't|wasn't|won't|can't|cannot|shouldn't|wouldn't|couldn't)\s*$/i;
 const LENGTH_UNIT = '(?:words?|sentences?|paragraphs?|characters?|lines?|bullet points?|bullets|pages?|tokens)';
 const BOUND_AFTER = new RegExp('^\\s*(?:' + NW + '|\\d)[\\w\\s,.-]{0,40}?\\b(?:or (?:less|fewer|under|more|so)|at most|max(?:imum)?|tops)\\b', 'i');
@@ -193,17 +205,20 @@ const RULES = [
   // ---- Balanced: greetings, politeness, request openers, hedges
   R(/(^\s*|[.!?]\s+)(?:hey|hi|hello|good (?:morning|afternoon|evening))(?:\s+there)?(?:,?\s*(?:claude|chatgpt|gpt|gemini|copilot|assistant))?\s*(?:[,!.]|(?=\s+(?:can|could|would|will|so|um|i|please|quick)\b))/gi, '$1' + M, 2),
   R('LEADS', null, 2),
-  R(new RegExp('(^\\s*|[.!?]\\s+|,\\s+)(?:i was wondering if |i\'m wondering if |i wonder if )?(?:you could|could you|can you|would you|will you)(?:\\s+please)?\\s+((?:also |just |quickly |now )?' + VERB + '\\b[^.?!]*)\\?', 'gi'), '$1$2.', 2),
-  R(new RegExp('(^\\s*|[.!?]\\s+)is (?:it|there any way) possible (?:for you )?to\\s+(' + VERB + '\\b[^.?!]*)\\?', 'gi'), '$1$2.', 2),
-  R(new RegExp('\\b(?:i was wondering if you could|i\'m wondering if you could|is there any way you could|i(?:\'d| would) like you to|i want you to|i need you to|could you|can you|would you|will you)(?:\\s+please)?\\s+(?=(?:also |just |quickly |now )?' + VERB + '\\b)', 'gi'), M + '\u0004', 2),
+  // request openers -> direct instruction, only when a task verb follows
+  R(new RegExp('(^\\s*|[.!?]\\s+|,\\s+)' + OPENER + OPEN_FILL + '\\s+((?:also |just |quickly |now )?' + VERB + '\\b[^.?!]*)\\?', 'gi'), '$1$2.', 2),
+  R(new RegExp('(^\\s*|[.!?]\\s+)(?:is|would) (?:it|there any way) (?:be )?possible (?:for you )?to\\s+(' + VERB + '\\b[^.?!]*)\\?', 'gi'), '$1$2.', 2),
+  R(new RegExp('\\b(?:' + OPENER + '|is there any way you could|i(?:\'d| would) like you to|i want you to|i need you to)' + OPEN_FILL + '\\s+(?=(?:also |just |quickly |now )?' + VERB + '\\b)', 'gi'), M + '\u0004', 2),
+  // "would you mind proofreading" -> "proofread"
+  R(/\b(?:would|do) you mind\s+(?:(?:maybe|please|just)\s+)?([a-z]+ing)\b/gi, (m, g) => { const b = baseVerb(g); return b ? M + '\u0004' + b : m; }, 2),
   R('REQUEST_END', null, 2),
   R(/\bplease\b/gi, M, 2),
   R(/\b(?:thank you|thanks)(?: so much| very much| a lot| in advance| for (?:your|the) help| for helping)?\b(?!\s+(?:to|for)\b)(?:\s*[!.])?|\b(?:i (?:really )?appreciate (?:it|that|your help)|much appreciated)\b(?:\s*[!.])?/gi,
     (m, ...a) => /\b(?:say|says|saying|said|send|sends|sending|express|expressing|give|giving|a|the|my|our|with|of|to|and|big|special|many)\s+$/i.test(before(a)) ? m : /[!.]$/.test(m) ? M + '.' : M, 2),
   R(/\b(?:i think|i guess|i feel like|i believe|i suppose)(?:\s+that)?\b/gi, M, 2),
-  R(/\b(?:if that makes sense|does that make sense|if possible|if you can(?!['’]t|not)|if you don't mind|to be honest|in my opinion)\b/gi, M, 2),
+  R(/\b(?:if that makes sense|does that make sense|if possible|if you can(?!['’]t|not)(?=\s*(?:[,.!?;]|$))|if you don't mind|to be honest|in my opinion)\b/gi, M, 2),
   R(new RegExp('\\b(?:maybe|perhaps|possibly)\\b(?!\\s+(?:not|no|never|\\d|' + NW + '\\b|a few|a couple|around|about|more|less|fewer))', 'gi'), M, 2),
-  R(/\b(?:really|very|pretty much|totally|definitely|simply)\s+/gi, (m, ...a) => NEG_BEFORE.test(before(a)) ? m : '', 2),
+  R(/\b(?:really|very|pretty much|totally|definitely)\s+/gi, (m, ...a) => NEG_BEFORE.test(before(a)) || INSTRUCTION_ADV.test(after(a, m)) ? m : '', 2),
   R(new RegExp('\\bhelp me\\s+(?=' + VERB + '\\b)', 'gi'), '', 2),
   R(/,?\s*(?:in order\s+)?(?:to help me|so (?:that )?i can|so i could)\s+(?:understand|learn|grasp|follow|get|see|remember|digest|process)(?:\s+(?:it|this|that|them))?(?:\s+better|\s+more easily|\s+quickly)?(?=\s*[,.;!?\u0001]|\s+and\b|\s*$)/gi, M, 2),
   R(/\s+for me(?=\s*[,.?!;]|\s+(?:in|to|so|by|as|now|quickly)\b|\s*$)/gi, '', 2),

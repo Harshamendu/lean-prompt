@@ -64,11 +64,12 @@
     <div class="meter" id="meter">
       <div class="figs">
         <div><b id="tRaw">119</b><span>tokens spoken</span></div>
-        <div><b id="tLean">60</b><span>tokens sent</span></div>
-        <div class="save"><b id="tSave">50%</b><span>saved</span></div>
+        <div><b id="tLean">60</b><span id="lblLean">tokens sent</span></div>
+        <div class="save"><b id="tSave">50%</b><span id="lblSave">saved</span></div>
       </div>
       <div class="bar" id="bar" aria-hidden="true"><i id="barLean" style="width:50.42016806722689%"></i><i id="barCut" style="width:49.57983193277311%"></i></div>
     </div>
+    <p class="editstats" id="editStats" hidden>Counts reflect your manual edits, not only the cleanup rules.</p>
     <p class="sr" id="stats" role="status" aria-live="polite"></p>
     <div class="dhead">
       <h2 class="dh" id="h-diff">What changed</h2>
@@ -156,7 +157,7 @@
         <h3>Light</h3>
         <p>Removes filler ("um", "basically", filler "like"), stutters and self-corrections ("no wait", "scratch that"). Greetings, politeness and hedges stay, so your wording reads almost exactly as spoken.</p>
         <h3>Balanced</h3>
-        <p>Also drops greetings, thanks, "please", hedges like "I think" and "maybe", and request openers like "can you" when a task follows. Shortens wordy phrases and writes numbers as digits. Best for everyday use.</p>
+        <p>Also drops greetings, thanks, "please", hedges like "I think" and "maybe", and request openers like "can you" or "I was wondering if you could" when a task follows. Shortens wordy phrases and writes numbers as digits. Best for everyday use.</p>
         <h3>Max</h3>
         <p data-level="3" data-in="Please analyze this post and determine whether it contains misinformation." data-out="Analyze post: contains misinformation?">Also drops articles and restates common tasks tersely: "Please analyze this post and determine whether it contains misinformation" becomes "Analyze post: contains misinformation?"</p>
       </div>

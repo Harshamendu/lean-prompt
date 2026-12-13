@@ -63,6 +63,8 @@ h1{font:700 clamp(34px,5vw,48px)/1.05 var(--head);letter-spacing:-.02em;margin:0
 @media (prefers-reduced-motion:reduce){.mic.on i{animation:none}.bar i{transition:none}}
 
 .meter.empty .figs b{color:rgba(255,255,255,.55)}
+.editstats{margin:10px 0 0;font-size:14px;color:var(--lime)}
+.meter.manual .figs .save b{color:#fff}
 .meter.empty .bar{opacity:.35}
 .meter{margin-top:clamp(22px,3vw,34px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 32px;align-items:end}
 .figs{display:flex;gap:28px;flex-wrap:wrap}

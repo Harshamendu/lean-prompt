@@ -72,6 +72,27 @@ describe('protected spans survive every level', () => {
   }
 });
 
+describe('instruction adverbs survive Balanced and Max', () => {
+  const CASES = [
+    ['Can you briefly explain DNS?', 'briefly'],
+    ['Explain it really simply, please.', 'really simply'],
+    ['Could you simply list the steps?', 'simply'],
+    ['Return exactly three items.', 'exactly'],
+    ['Only use the standard library.', 'only'],
+    ['Never use global variables.', 'never'],
+    ['Always cite your sources.', 'always'],
+    ['Walk me through it, um, step by step.', 'step by step'],
+    ['Can you explain recursion in detail?', 'in detail'],
+    ['Very briefly, what is Rust?', 'very briefly'],
+    ['Please explain it really clearly.', 'really clearly']
+  ];
+  for (const [input, adv] of CASES) {
+    test(input, () => {
+      for (const lv of [2, 3]) assert.ok(has(compress(input, lv), adv), `level ${lv} lost "${adv}": ${compress(input, lv)}`);
+    });
+  }
+});
+
 describe('legitimate "like" is kept', () => {
   const KEEP = [
     'I like Python.',
@@ -109,6 +130,22 @@ describe('filler "like" is removed at every level', () => {
         assert.doesNotMatch(out, /\blike\b/i, `level ${lv}: ${out}`);
         assert.match(out, re, `level ${lv}: ${out}`);
       }
+    });
+  }
+  const LIGHT = [
+    ['Hey, could you please basically summarize this article for me in order to help me understand it, um, like five hundred words or less, and I think maybe add bullet points?',
+     'Hey, could you please summarize this article for me in order to help me understand it, five hundred words or less, and I think maybe add bullet points?'],
+    ['Like, can you make it shorter?', 'Can you make it shorter?'],
+    ['Um, like five hundred words or less is fine.', 'Five hundred words or less is fine.'],
+    ['Keep it to, like, three paragraphs.', 'Keep it to three paragraphs.'],
+    ['So like add some tests.', 'Add some tests.'],
+    ['And like make the header blue.', 'Make the header blue.'],
+    ["It's like totally broken.", "It's totally broken."]
+  ];
+  for (const [input, light] of LIGHT) {
+    test(`Light: ${input}`, () => {
+      assert.equal(compress(input, 1), light);
+      for (const lv of LEVELS) assert.doesNotMatch(compress(input, lv), /\blike\b/i, `level ${lv}`);
     });
   }
   test('"like" before an unbounded number becomes "about"', () => {
