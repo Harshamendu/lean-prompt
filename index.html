@@ -27,7 +27,7 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4366898205800899" crossorigin="anonymous"></script>
 <script type="module" src="js/app.js"></script>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Lean Prompt free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. There's no account, no subscription and no limit. The site is supported by ads."}}, {"@type": "Question", "name": "Does it use AI to shorten my text?", "acceptedAnswer": {"@type": "Answer", "text": "No. It uses a set of rules that run in your browser, so it works instantly and your text never goes to a server of ours. Rules are literal: they remove known filler and patterns but don't rewrite your meaning."}}, {"@type": "Question", "name": "Is my voice recorded or stored?", "acceptedAnswer": {"@type": "Answer", "text": "No. Speech is turned into text by your browser's built-in speech recognition. Depending on your browser, that may be done on your device or by the browser maker's speech service (Google for Chrome, Apple for Safari). Lean Prompt only ever receives the text. See the privacy policy."}}, {"@type": "Question", "name": "Which browsers and devices work?", "acceptedAnswer": {"@type": "Answer", "text": "Voice input works in Chrome, Edge and Safari on laptops, Android and iPhone. Firefox has no built-in speech recognition, so type or use your keyboard's dictation there. Everything else works in every modern browser."}}, {"@type": "Question", "name": "How are tokens counted?", "acceptedAnswer": {"@type": "Answer", "text": "The counts are estimates based on how GPT and Claude tokenizers typically split English text. Exact counts vary slightly by model."}}, {"@type": "Question", "name": "Could it remove something important?", "acceptedAnswer": {"@type": "Answer", "text": "It is built to keep meaning first. Numbers and units, negations like \"not\" and \"don't\", limits like \"only\", \"at least\" and \"or less\", names, dates, quoted text, code, links, emails and file paths are never cut, and hundreds of automated test cases check this. Every cut is marked so you can check it. If something matters, edit the lean prompt (your edits are kept) or switch to a lighter level."}}, {"@type": "Question", "name": "Can I install it like an app?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. On iPhone, tap Share then \"Add to Home Screen\". On Android or desktop Chrome, use \"Install app\" or \"Add to Home screen\" from the browser menu."}}, {"@type": "Question", "name": "Is the code open source?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, it's open source under the MIT license. Ideas for new rules are welcome through the contact page."}}]}
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Lean Prompt free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. There's no account, no subscription and no limit. The site may show ads to cover its costs."}}, {"@type": "Question", "name": "Does it use AI to shorten my text?", "acceptedAnswer": {"@type": "Answer", "text": "No. It uses a set of rules that run in your browser, so it works instantly and your text never goes to a server of ours. Rules are literal: they remove known filler and patterns but don't rewrite your meaning."}}, {"@type": "Question", "name": "Is my voice recorded or stored?", "acceptedAnswer": {"@type": "Answer", "text": "No. Speech is turned into text by your browser's built-in speech recognition. Depending on your browser, that may be done on your device or by the browser maker's speech service (Google for Chrome, Apple for Safari). Lean Prompt only ever receives the text. See the privacy policy."}}, {"@type": "Question", "name": "Which browsers and devices work?", "acceptedAnswer": {"@type": "Answer", "text": "Voice input works in Chrome, Edge and Safari on laptops, Android and iPhone. Firefox has no built-in speech recognition, so type or use your keyboard's dictation there. Everything else works in every modern browser."}}, {"@type": "Question", "name": "How are tokens counted?", "acceptedAnswer": {"@type": "Answer", "text": "The counts are estimates based on how GPT and Claude tokenizers typically split English text. Exact counts vary slightly by model."}}, {"@type": "Question", "name": "Could it remove something important?", "acceptedAnswer": {"@type": "Answer", "text": "It is built to keep meaning first. Numbers and units, negations like \"not\" and \"don't\", limits like \"only\", \"at least\" and \"or less\", names, dates, quoted text, code, links, emails and file paths are never cut, and hundreds of automated test cases check this. Every cut is marked so you can check it. If something matters, edit the lean prompt (your edits are kept) or switch to a lighter level."}}, {"@type": "Question", "name": "Can I install it like an app?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. On iPhone, tap Share then \"Add to Home Screen\". On Android or desktop Chrome, use \"Install app\" or \"Add to Home screen\" from the browser menu."}}, {"@type": "Question", "name": "Is the code open source?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, it's open source under the MIT license. Ideas for new rules are welcome through the contact page."}}]}
 </script>
 </head>
 <body>
@@ -115,8 +115,6 @@
       </section>
     </div>
     <p class="small wrap" id="exampleNote">Everything runs in your browser. Token counts are estimates for English. The text above is an example; tap Clear to start your own.</p>
-    <!-- Ad slot 1: paste an AdSense display ad unit inside this div. -->
-    <div class="ad" id="ad-1"></div>
   </div>
 
   <section class="band content" id="how" aria-labelledby="h-how">
@@ -162,8 +160,10 @@
         <p data-level="3" data-in="Please analyze this post and determine whether it contains misinformation." data-out="Analyze post: contains misinformation?">Also drops articles and restates common tasks tersely: "Please analyze this post and determine whether it contains misinformation" becomes "Analyze post: contains misinformation?"</p>
       </div>
     </div>
-    <!-- Ad slot 2: paste an AdSense in-article or display ad unit inside this div. -->
-    <div class="ad" id="ad-2"></div>
+    <!-- AD SLOT ad-home-1 (below the tool, after "What gets cut"). Inert and hidden until AdSense approves the site.
+         To enable: paste ONE AdSense display ad unit (the <ins class="adsbygoogle"> tag and its push script) inside this div.
+         Never move ad slots into the tool, between input and output, or next to Copy / Open ChatGPT / Open Claude. -->
+    <div class="ad" id="ad-home-1"></div>
   </section>
 
   <section class="band content" aria-labelledby="h-tips">
@@ -195,7 +195,7 @@
   <section class="band content" id="faq" aria-labelledby="h-faq">
     <div class="wrap">
       <h2 id="h-faq">Frequently asked questions</h2>
-      <details><summary>Is Lean Prompt free?</summary><p>Yes. There's no account, no subscription and no limit. The site is supported by ads.</p></details>
+      <details><summary>Is Lean Prompt free?</summary><p>Yes. There's no account, no subscription and no limit. The site may show ads to cover its costs.</p></details>
       <details><summary>Does it use AI to shorten my text?</summary><p>No. It uses a set of rules that run in your browser, so it works instantly and your text never goes to a server of ours. Rules are literal: they remove known filler and patterns but don't rewrite your meaning.</p></details>
       <details><summary>Is my voice recorded or stored?</summary><p>No. Speech is turned into text by your browser's built-in speech recognition. Depending on your browser, that may be done on your device or by the browser maker's speech service (Google for Chrome, Apple for Safari). Lean Prompt only ever receives the text. See the <a href="privacy.html">privacy policy</a>.</p></details>
       <details><summary>Which browsers and devices work?</summary><p>Voice input works in Chrome, Edge and Safari on laptops, Android and iPhone. Firefox has no built-in speech recognition, so type or use your keyboard's dictation there. Everything else works in every modern browser.</p></details>
@@ -204,16 +204,12 @@
       <details><summary>Can I install it like an app?</summary><p>Yes. On iPhone, tap Share then "Add to Home Screen". On Android or desktop Chrome, use "Install app" or "Add to Home screen" from the browser menu.</p></details>
       <details><summary>Is the code open source?</summary><p>Yes, it's open source under the MIT license. Ideas for new rules are welcome through the <a href="contact.html">contact page</a>.</p></details>
     </div>
+    <!-- AD SLOT ad-home-2 (below the FAQ). Inert and hidden until AdSense approves the site.
+         To enable: paste ONE AdSense display ad unit (the <ins class="adsbygoogle"> tag and its push script) inside this div.
+         Never move ad slots into the tool, between input and output, or next to Copy / Open ChatGPT / Open Claude. -->
+    <div class="ad" id="ad-home-2"></div>
   </section>
 </div>
-  <aside class="rail" aria-label="Advertisements">
-    <div class="stick">
-      <!-- Side ad 1 (wide screens only): paste a 300 x 600 AdSense display ad unit inside this div. -->
-      <div class="ad" id="ad-side-1"></div>
-      <!-- Side ad 2 (wide screens only): paste a 300 x 250 AdSense display ad unit inside this div. -->
-      <div class="ad" id="ad-side-2"></div>
-    </div>
-  </aside>
 </div>
 </main>
 

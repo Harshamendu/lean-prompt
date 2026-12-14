@@ -91,12 +91,12 @@ AdSense is connected: publisher ID `ca-pub-4366898205800899` is in the `<head>` 
 Remaining steps, all in the AdSense dashboard:
 1. Once `https://leanprompt.org` loads, click **Request review** for the site.
 2. Turn on the consent message for the EEA, UK and Switzerland: **Privacy & messaging → European regulations**. Google's own message is a certified CMP and needs no extra code.
-3. After approval, either turn on **Auto ads**, or create display ad units and paste each unit's `<ins class="adsbygoogle">` code plus its `(adsbygoogle = window.adsbygoogle || []).push({});` script into a slot in `index.html`:
-   - `ad-1`: under the tool (all screens)
-   - `ad-2`: in the content (phones, tablets and small laptops)
-   - `ad-side-1` (300 x 600) and `ad-side-2` (300 x 250): a sticky right sidebar, shown only on screens 1100px or wider. The sidebar layout switches on by itself once a unit is pasted into either side slot, and `ad-2` then hides on wide screens.
+3. After approval, either turn on **Auto ads** (then use AdSense's page exclusions and excluded areas to keep ads away from the tool), or paste one display unit (the `<ins class="adsbygoogle">` tag and its push script) into each prepared slot. Each slot is marked with an `AD SLOT` comment:
+   - `ad-home-1`: homepage, below the tool after "What gets cut"
+   - `ad-home-2`: homepage, below the FAQ
+   - `ad-guide-1` / `ad-guide-2`: each guide, after the examples and below the content
 
-   Empty ad slots take no space.
+   Slots are hidden while empty. Once a unit is pasted, 250px is reserved so the page doesn't jump, and a slot Google leaves unfilled collapses again. Never put ads in the tool, between input and output, or next to Copy / Open ChatGPT / Open Claude; `test/ads.test.js` enforces this.
 
 Rules worth knowing: never click your own ads or ask anyone to, and keep ads away from the mic and Copy buttons to avoid accidental clicks.
 The privacy policy already includes the advertising-cookie disclosure that AdSense requires; review it (and have it checked if you need legal certainty) before applying.

@@ -118,23 +118,6 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .note.warn{color:var(--warn)}
 .small{font-size:13px;color:var(--mute);margin:18px 0 0}
 
-/* Ad slots: empty until AdSense is set up (see README) */
-.ad{margin:28px auto 0;max-width:1240px;min-height:0;text-align:center}
-.ad:empty{display:none}
-
-/* Sidebar ads, like base64decode.org. The two-column layout switches on only on
-   screens 1100px or wider AND only once an ad unit is pasted into a side slot,
-   so the page never shows an empty column. Narrower screens use ad-1 and ad-2. */
-.rail{display:none}
-.stick{position:sticky;top:16px;display:flex;flex-direction:column;gap:24px}
-.rail .ad{margin:0;width:300px}
-@media (min-width:1100px){
-  .lay:has(.rail .ad:not(:empty)){display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:0 40px;box-sizing:content-box;max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
-  .lay:has(.rail .ad:not(:empty)) .rail{display:block;padding-block:clamp(22px,3.5vw,48px)}
-  .lay:has(.rail .ad:not(:empty)) .col>.band{padding-inline:0}
-  .lay:has(.rail .ad:not(:empty)) .col .wrap{max-width:none}
-  .lay:has(.rail .ad:not(:empty)) #ad-2{display:none}
-}
 
 /* Content sections below the tool */
 .content{border-top:1px solid var(--line)}
@@ -179,10 +162,13 @@ details p{margin:8px 0 0}
 .guides span{font-size:14px;color:var(--mute)}
 @media (max-width:700px){.ex{grid-template-columns:minmax(0,1fr)}}
 
-/* Reserve ad space once a unit is pasted, so the page doesn't jump when it loads */
-.ad:has(ins.adsbygoogle){min-height:100px}
-.rail .ad:has(ins.adsbygoogle){min-height:250px}
-#ad-side-1:has(ins.adsbygoogle){min-height:600px}
+/* Ad slots: hidden while empty (until approval). Once a unit is pasted, space is reserved
+   before it loads so the page doesn't jump; a slot Google leaves unfilled collapses again. */
+.ad{margin:32px auto 0;max-width:1240px;text-align:center}
+.ad:empty{display:none}
+.ad:has(ins.adsbygoogle){min-height:250px}
+.ad:has(ins.adsbygoogle[data-ad-status="unfilled"]){display:none}
+.doc .ad{max-width:760px;margin:32px 0}
 
 /* Footer */
 footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
